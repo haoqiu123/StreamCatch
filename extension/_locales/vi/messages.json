@@ -1,0 +1,197 @@
+{
+  "language": {
+    "message": "Ngôn ngữ"
+  },
+  "auto": {
+    "message": "Theo trình duyệt"
+  },
+  "tagline": {
+    "message": "Trình tải video"
+  },
+  "connecting": {
+    "message": "Đang kết nối…"
+  },
+  "connected": {
+    "message": "Đã kết nối trợ lý"
+  },
+  "missing": {
+    "message": "Trợ lý ngoại tuyến"
+  },
+  "install": {
+    "message": "Cài đặt"
+  },
+  "reconnect": {
+    "message": "Kết nối lại"
+  },
+  "videos": {
+    "message": "Video trên trang này"
+  },
+  "scan": {
+    "message": "Quét lại"
+  },
+  "history": {
+    "message": "Lịch sử tải"
+  },
+  "continues": {
+    "message": "Đóng cửa sổ này vẫn tiếp tục tải"
+  },
+  "settings": {
+    "message": "Cài đặt tải xuống"
+  },
+  "login": {
+    "message": "Dùng phiên đăng nhập của trang này"
+  },
+  "privacy": {
+    "message": "Khi bạn cho phép, chỉ trợ lý trên máy nhận cookie phù hợp."
+  },
+  "local": {
+    "message": "Lưu trên thiết bị"
+  },
+  "manual": {
+    "message": "Không có video?"
+  },
+  "folder": {
+    "message": "Mở thư mục tải xuống"
+  },
+  "clear": {
+    "message": "Xóa kết quả"
+  },
+  "help": {
+    "message": "Hướng dẫn"
+  },
+  "video": {
+    "message": "Video"
+  },
+  "download": {
+    "message": "Tải xuống"
+  },
+  "starting": {
+    "message": "Đang bắt đầu"
+  },
+  "queued": {
+    "message": "Đang chờ"
+  },
+  "downloading": {
+    "message": "Đang tải"
+  },
+  "done": {
+    "message": "Đã lưu"
+  },
+  "cancelled": {
+    "message": "Đã hủy"
+  },
+  "failed": {
+    "message": "Tải không thành công"
+  },
+  "rename": {
+    "message": "Đổi tên tệp"
+  },
+  "hide": {
+    "message": "Ẩn video"
+  },
+  "best": {
+    "message": "Tốt nhất"
+  },
+  "quality": {
+    "message": "Chất lượng tối đa"
+  },
+  "visible": {
+    "message": "Đang hiển thị"
+  },
+  "post": {
+    "message": "Xem bài đăng"
+  },
+  "cancel": {
+    "message": "Hủy"
+  },
+  "reveal": {
+    "message": "Hiện trong thư mục"
+  },
+  "remove": {
+    "message": "Xóa mục và giữ tệp"
+  },
+  "emptyHistory": {
+    "message": "Chưa có lượt tải."
+  },
+  "waiting": {
+    "message": "Đang chờ video"
+  },
+  "tip": {
+    "message": "Phát video vài giây rồi quét lại."
+  },
+  "intro": {
+    "message": "Tìm video trên trang web và lưu vào máy dưới dạng MP4."
+  },
+  "setup": {
+    "message": "Chạy trình cài đặt Windows hoặc giải nén gói Mac và nhấp đúp vào Install StreamCatch.command. Cần kết nối Internet."
+  },
+  "load": {
+    "message": "Mở chrome://extensions, bật chế độ dành cho nhà phát triển, nhấp vào “Tải tiện ích đã giải nén” và chọn thư mục extension được đánh dấu."
+  },
+  "play": {
+    "message": "Phát video, mở StreamCatch, chọn tên tệp và chất lượng rồi nhấp Tải xuống. Giữ trình duyệt mở."
+  },
+  "switchLang": {
+    "message": "Chọn ngôn ngữ bằng biểu tượng quả địa cầu ở trên cùng. Lựa chọn được lưu trên thiết bị."
+  },
+  "drm": {
+    "message": "Không hỗ trợ video có DRM. Chỉ tải video bạn được phép tải."
+  },
+  "retry": {
+    "message": "Tải lại trang gốc, phát video rồi quét lại."
+  },
+  "checking": {
+    "message": "Đang kiểm tra video"
+  },
+  "convert": {
+    "message": "Đang chuyển sang MP4"
+  },
+  "denied": {
+    "message": "Kiểm tra quyền truy cập trang và cho phép dùng phiên nếu cần."
+  },
+  "restart": {
+    "message": "Tải bị gián đoạn. Hãy bắt đầu lại."
+  },
+  "full": {
+    "message": "Hàng đợi đã đầy. Vui lòng chờ."
+  },
+  "browser": {
+    "message": "Tải bằng trình duyệt"
+  },
+  "copy": {
+    "message": "Sao chép liên kết"
+  },
+  "source": {
+    "message": "Nguồn"
+  },
+  "duration": {
+    "message": "Thời lượng"
+  },
+  "format": {
+    "message": "Định dạng"
+  },
+  "filename": {
+    "message": "Tên tệp"
+  },
+  "original": {
+    "message": "Gốc"
+  },
+  "save": {
+    "message": "Lưu dưới dạng…"
+  },
+  "paste": {
+    "message": "Dán liên kết video hoặc trang web"
+  },
+  "open": {
+    "message": "Mở trang"
+  },
+  "analyze": {
+    "message": "Phân tích"
+  },
+  "keep": {
+    "message": "Giữ trang này mở khi tải bằng trình duyệt."
+  },
+  "appName": {
+    "message": "StreamCatch · Trình tải video"
+  }
+}

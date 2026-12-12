@@ -1,0 +1,197 @@
+{
+  "language": {
+    "message": "Langue"
+  },
+  "auto": {
+    "message": "Selon le navigateur"
+  },
+  "tagline": {
+    "message": "Téléchargeur vidéo"
+  },
+  "connecting": {
+    "message": "Connexion…"
+  },
+  "connected": {
+    "message": "Assistant connecté"
+  },
+  "missing": {
+    "message": "Assistant déconnecté"
+  },
+  "install": {
+    "message": "Installer"
+  },
+  "reconnect": {
+    "message": "Reconnecter"
+  },
+  "videos": {
+    "message": "Vidéos de cette page"
+  },
+  "scan": {
+    "message": "Actualiser"
+  },
+  "history": {
+    "message": "Téléchargements"
+  },
+  "continues": {
+    "message": "Les téléchargements continuent après fermeture"
+  },
+  "settings": {
+    "message": "Paramètres de téléchargement"
+  },
+  "login": {
+    "message": "Utiliser la session de ce site"
+  },
+  "privacy": {
+    "message": "Avec votre accord, seuls les cookies associés sont transmis à l’assistant local."
+  },
+  "local": {
+    "message": "Stockage local"
+  },
+  "manual": {
+    "message": "Aucune vidéo ?"
+  },
+  "folder": {
+    "message": "Ouvrir le dossier"
+  },
+  "clear": {
+    "message": "Effacer les résultats"
+  },
+  "help": {
+    "message": "Aide"
+  },
+  "video": {
+    "message": "Vidéo"
+  },
+  "download": {
+    "message": "Télécharger"
+  },
+  "starting": {
+    "message": "Démarrage"
+  },
+  "queued": {
+    "message": "En attente"
+  },
+  "downloading": {
+    "message": "Téléchargement"
+  },
+  "done": {
+    "message": "Enregistré"
+  },
+  "cancelled": {
+    "message": "Annulé"
+  },
+  "failed": {
+    "message": "Échec du téléchargement"
+  },
+  "rename": {
+    "message": "Renommer le fichier"
+  },
+  "hide": {
+    "message": "Masquer la vidéo"
+  },
+  "best": {
+    "message": "Optimale"
+  },
+  "quality": {
+    "message": "Qualité maximale"
+  },
+  "visible": {
+    "message": "Visible"
+  },
+  "post": {
+    "message": "Voir la publication"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "reveal": {
+    "message": "Afficher dans le dossier"
+  },
+  "remove": {
+    "message": "Retirer de la liste et conserver le fichier"
+  },
+  "emptyHistory": {
+    "message": "Aucun téléchargement."
+  },
+  "waiting": {
+    "message": "En attente d’une vidéo"
+  },
+  "tip": {
+    "message": "Lancez la vidéo quelques secondes puis actualisez."
+  },
+  "intro": {
+    "message": "Détectez les vidéos d’une page et enregistrez-les localement en MP4."
+  },
+  "setup": {
+    "message": "Lancez le programme Windows ou décompressez le fichier Mac et double-cliquez sur Install StreamCatch.command. Une connexion Internet est nécessaire."
+  },
+  "load": {
+    "message": "Dans chrome://extensions, activez le mode développeur, cliquez sur « Charger l’extension non empaquetée » et choisissez le dossier extension en surbrillance."
+  },
+  "play": {
+    "message": "Lancez la vidéo, ouvrez StreamCatch, ajustez le nom et la qualité, puis cliquez sur Télécharger. Laissez le navigateur ouvert."
+  },
+  "switchLang": {
+    "message": "Choisissez la langue avec le globe en haut de la fenêtre. Ce choix reste sur cet appareil."
+  },
+  "drm": {
+    "message": "Les vidéos protégées par DRM ne sont pas prises en charge. Ne téléchargez que les vidéos autorisées."
+  },
+  "retry": {
+    "message": "Rechargez la page, lancez la vidéo et actualisez la liste."
+  },
+  "checking": {
+    "message": "Vérification"
+  },
+  "convert": {
+    "message": "Conversion en MP4"
+  },
+  "denied": {
+    "message": "Vérifiez vos droits sur le site et autorisez la session si nécessaire."
+  },
+  "restart": {
+    "message": "Téléchargement interrompu. Relancez-le."
+  },
+  "full": {
+    "message": "File pleine. Attendez la fin d’un téléchargement."
+  },
+  "browser": {
+    "message": "Téléchargement via le navigateur"
+  },
+  "copy": {
+    "message": "Copier le lien"
+  },
+  "source": {
+    "message": "Source"
+  },
+  "duration": {
+    "message": "Durée"
+  },
+  "format": {
+    "message": "Format"
+  },
+  "filename": {
+    "message": "Nom du fichier"
+  },
+  "original": {
+    "message": "Original"
+  },
+  "save": {
+    "message": "Enregistrer sous…"
+  },
+  "paste": {
+    "message": "Collez l’URL de la vidéo ou de la page"
+  },
+  "open": {
+    "message": "Ouvrir la page"
+  },
+  "analyze": {
+    "message": "Analyser"
+  },
+  "keep": {
+    "message": "Gardez cette page ouverte pendant le téléchargement via le navigateur."
+  },
+  "appName": {
+    "message": "StreamCatch · Téléchargeur vidéo"
+  }
+}

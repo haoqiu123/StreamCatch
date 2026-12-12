@@ -1,0 +1,197 @@
+{
+  "language": {
+    "message": "Bahasa"
+  },
+  "auto": {
+    "message": "Ikuti peramban"
+  },
+  "tagline": {
+    "message": "Pengunduh video"
+  },
+  "connecting": {
+    "message": "Menghubungkan…"
+  },
+  "connected": {
+    "message": "Asisten terhubung"
+  },
+  "missing": {
+    "message": "Asisten luring"
+  },
+  "install": {
+    "message": "Pasang"
+  },
+  "reconnect": {
+    "message": "Hubungkan lagi"
+  },
+  "videos": {
+    "message": "Video di halaman ini"
+  },
+  "scan": {
+    "message": "Pindai ulang"
+  },
+  "history": {
+    "message": "Riwayat unduhan"
+  },
+  "continues": {
+    "message": "Unduhan berlanjut saat jendela ini ditutup"
+  },
+  "settings": {
+    "message": "Pengaturan unduhan"
+  },
+  "login": {
+    "message": "Gunakan sesi masuk situs ini"
+  },
+  "privacy": {
+    "message": "Dengan izin Anda, hanya asisten lokal yang menerima cookie terkait."
+  },
+  "local": {
+    "message": "Disimpan di perangkat"
+  },
+  "manual": {
+    "message": "Video tidak muncul?"
+  },
+  "folder": {
+    "message": "Buka folder unduhan"
+  },
+  "clear": {
+    "message": "Hapus hasil"
+  },
+  "help": {
+    "message": "Panduan"
+  },
+  "video": {
+    "message": "Video"
+  },
+  "download": {
+    "message": "Unduh"
+  },
+  "starting": {
+    "message": "Memulai"
+  },
+  "queued": {
+    "message": "Mengantre"
+  },
+  "downloading": {
+    "message": "Mengunduh"
+  },
+  "done": {
+    "message": "Tersimpan"
+  },
+  "cancelled": {
+    "message": "Dibatalkan"
+  },
+  "failed": {
+    "message": "Unduhan gagal"
+  },
+  "rename": {
+    "message": "Ubah nama berkas"
+  },
+  "hide": {
+    "message": "Sembunyikan video"
+  },
+  "best": {
+    "message": "Terbaik"
+  },
+  "quality": {
+    "message": "Kualitas maksimum"
+  },
+  "visible": {
+    "message": "Terlihat"
+  },
+  "post": {
+    "message": "Lihat postingan"
+  },
+  "cancel": {
+    "message": "Batalkan"
+  },
+  "reveal": {
+    "message": "Tampilkan di folder"
+  },
+  "remove": {
+    "message": "Hapus riwayat dan simpan berkas"
+  },
+  "emptyHistory": {
+    "message": "Belum ada unduhan."
+  },
+  "waiting": {
+    "message": "Menunggu video"
+  },
+  "tip": {
+    "message": "Putar video beberapa detik lalu pindai ulang."
+  },
+  "intro": {
+    "message": "Temukan video di halaman web dan simpan di perangkat sebagai MP4."
+  },
+  "setup": {
+    "message": "Jalankan penginstal Windows atau ekstrak paket Mac dan klik dua kali Install StreamCatch.command. Diperlukan koneksi internet."
+  },
+  "load": {
+    "message": "Buka chrome://extensions, aktifkan mode developer, klik “Muat yang belum dipaketkan” dan pilih folder extension yang disorot."
+  },
+  "play": {
+    "message": "Putar video, buka StreamCatch, pilih nama berkas dan kualitas lalu klik Unduh. Biarkan peramban terbuka."
+  },
+  "switchLang": {
+    "message": "Pilih bahasa melalui ikon bola dunia di atas. Pilihan disimpan di perangkat ini."
+  },
+  "drm": {
+    "message": "Video dengan DRM tidak didukung. Hanya unduh video yang diizinkan."
+  },
+  "retry": {
+    "message": "Muat ulang halaman asal, putar video dan pindai ulang."
+  },
+  "checking": {
+    "message": "Memeriksa video"
+  },
+  "convert": {
+    "message": "Mengonversi ke MP4"
+  },
+  "denied": {
+    "message": "Periksa akses situs dan izinkan penggunaan sesi jika perlu."
+  },
+  "restart": {
+    "message": "Unduhan terputus. Mulai lagi."
+  },
+  "full": {
+    "message": "Antrean penuh. Tunggu hingga ada unduhan yang selesai."
+  },
+  "browser": {
+    "message": "Unduh lewat peramban"
+  },
+  "copy": {
+    "message": "Salin tautan"
+  },
+  "source": {
+    "message": "Sumber"
+  },
+  "duration": {
+    "message": "Durasi"
+  },
+  "format": {
+    "message": "Format"
+  },
+  "filename": {
+    "message": "Nama berkas"
+  },
+  "original": {
+    "message": "Asli"
+  },
+  "save": {
+    "message": "Simpan sebagai…"
+  },
+  "paste": {
+    "message": "Tempel URL video atau halaman"
+  },
+  "open": {
+    "message": "Buka halaman"
+  },
+  "analyze": {
+    "message": "Analisis"
+  },
+  "keep": {
+    "message": "Biarkan halaman ini terbuka selama mengunduh lewat peramban."
+  },
+  "appName": {
+    "message": "StreamCatch · Pengunduh video"
+  }
+}

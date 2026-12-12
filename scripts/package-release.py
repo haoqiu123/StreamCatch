@@ -1,53 +1,55 @@
 #!/usr/bin/env python3
-"""Build clean, reproducible GitHub release assets using the standard library."""
+"""Build distributable installers from a clean allowlist. Dependencies are fetched on first run."""
 from pathlib import Path
 import hashlib
 import json
+import os
 import stat
+import subprocess
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
-PUBLIC_FILES = ['LICENSE', 'README.md', 'README.en.md', 'CHANGELOG.md', '开始安装.html', 'Start Here.html', '安装Mac助手.command',
-                '卸载Mac助手.command', 'native/host.py', 'native/install.py',
-                'docs/INSTALL.md', 'docs/INSTALL.en.md', 'docs/PRIVACY.md', 'docs/PRIVACY.en.md',
-                'docs/DEVELOPMENT.md', 'docs/install.css', 'docs/images/popup.png']
+COMMON = ['LICENSE', 'native/host.py', 'native/setup.py', 'native/runtime.lock', 'native/welcome.html']
 
 
-def extension_files():
-    for path in sorted((ROOT / 'extension').rglob('*')):
-        if path.is_file() and not path.is_symlink() and path.name != '.DS_Store' and '__pycache__' not in path.parts:
-            yield path.relative_to(ROOT)
-
-
-def archive(name, prefix, files, extension_only=False):
-    with zipfile.ZipFile(DIST / name, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as out:
+def archive(target, prefix, files, extension_only=False, append=False):
+    with zipfile.ZipFile(target, 'a' if append else 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as out:
         for relative in sorted(files, key=str):
             source = ROOT / relative
             if not source.is_file() or source.is_symlink():
                 raise ValueError(f'Missing or symbolic public file: {relative}')
             member = relative.relative_to('extension') if extension_only and relative.parts[0] == 'extension' else relative
-            info = zipfile.ZipInfo(str(Path(prefix) / member), date_time=(1980, 1, 1, 0, 0, 0))
+            info = zipfile.ZipInfo((Path(prefix) / member).as_posix(), date_time=(1980, 1, 1, 0, 0, 0))
+            info.create_system = 3
             info.external_attr = (stat.S_IFREG | (0o755 if source.suffix == '.command' else 0o644)) << 16
             info.compress_type = zipfile.ZIP_DEFLATED
             out.writestr(info, source.read_bytes())
 
 
 def main():
-    manifest = json.loads((ROOT / 'extension/manifest.json').read_text())
+    manifest = json.loads((ROOT / 'extension/manifest.json').read_text(encoding='utf-8'))
     assert manifest['version'] == json.loads((ROOT / 'package.json').read_text())['version']
     DIST.mkdir(exist_ok=True)
-    files = list(extension_files())
-    archive('StreamCatch-extension.zip', 'StreamCatch-extension', files + [Path('LICENSE')], extension_only=True)
-    archive('StreamCatch-macOS.zip', 'StreamCatch', files + [Path(p) for p in PUBLIC_FILES])
-    assets = ['StreamCatch-extension.zip', 'StreamCatch-macOS.zip']
-    (DIST / 'SHA256SUMS.txt').write_text(''.join(
-        f'{hashlib.sha256((DIST / name).read_bytes()).hexdigest()}  {name}\n' for name in assets))
-    for name in assets:
-        with zipfile.ZipFile(DIST / name) as package:
+    files = [p.relative_to(ROOT) for p in (ROOT / 'extension').rglob('*')
+             if p.is_file() and p.suffix in ('.js','.css','.html','.png','.json') and not p.name.startswith('.')]
+    extension = DIST / 'StreamCatch-extension.zip'
+    mac = DIST / 'StreamCatch-macOS.zip'
+    win = DIST / 'StreamCatch-Windows-x64.exe'
+    archive(extension, 'StreamCatch-extension', files + [Path('LICENSE')], extension_only=True)
+    payload = files + [Path(p) for p in COMMON]
+    archive(mac, 'StreamCatch', payload + [Path('Install StreamCatch.command'),Path('Uninstall StreamCatch.command')])
+    subprocess.run(['go','build','-trimpath','-buildvcs=false','-ldflags=-s -w -buildid=',
+                    '-o',win,ROOT/'installer/windows.go'], check=True, cwd=ROOT,
+                   env={**os.environ,'GOOS':'windows','GOARCH':'amd64','CGO_ENABLED':'0'})
+    archive(win, '', payload, append=True)
+    sums = []
+    for asset in (extension,mac,win):
+        with zipfile.ZipFile(asset) as package:
             assert package.testzip() is None
-        print(f'{name}: {(DIST / name).stat().st_size:,} bytes · version {manifest["version"]}')
-    print('SHA256SUMS.txt written. No dependencies, user data or test media bundled.')
+        sums.append(f'{hashlib.sha256(asset.read_bytes()).hexdigest()}  {asset.name}\n')
+        print(f'{asset.name}: {asset.stat().st_size:,} bytes / {manifest["version"]}')
+    (DIST / 'SHA256SUMS.txt').write_bytes(''.join(sums).encode())
 
 
 if __name__ == '__main__':

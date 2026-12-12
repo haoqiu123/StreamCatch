@@ -1,0 +1,22 @@
+export const languages = {
+  "en": "English",
+  "zh_CN": "简体中文",
+  "zh_TW": "繁體中文",
+  "ja": "日本語",
+  "ko": "한국어",
+  "fr": "Français",
+  "de": "Deutsch",
+  "es": "Español",
+  "pt_BR": "Português",
+  "ru": "Русский",
+  "it": "Italiano",
+  "nl": "Nederlands",
+  "tr": "Türkçe",
+  "ar": "العربية",
+  "hi": "हिन्दी",
+  "th": "ไทย",
+  "vi": "Tiếng Việt",
+  "id": "Bahasa Indonesia",
+  "pl": "Polski",
+  "sv": "Svenska"
+};

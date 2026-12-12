@@ -1,0 +1,197 @@
+{
+  "language": {
+    "message": "اللغة"
+  },
+  "auto": {
+    "message": "لغة المتصفح"
+  },
+  "tagline": {
+    "message": "تنزيل الفيديو"
+  },
+  "connecting": {
+    "message": "جارٍ الاتصال…"
+  },
+  "connected": {
+    "message": "المساعد متصل"
+  },
+  "missing": {
+    "message": "المساعد غير متصل"
+  },
+  "install": {
+    "message": "تثبيت"
+  },
+  "reconnect": {
+    "message": "إعادة الاتصال"
+  },
+  "videos": {
+    "message": "فيديوهات هذه الصفحة"
+  },
+  "scan": {
+    "message": "إعادة الفحص"
+  },
+  "history": {
+    "message": "التنزيلات"
+  },
+  "continues": {
+    "message": "يستمر التنزيل بعد إغلاق النافذة"
+  },
+  "settings": {
+    "message": "إعدادات التنزيل"
+  },
+  "login": {
+    "message": "استخدام جلسة تسجيل الدخول لهذا الموقع"
+  },
+  "privacy": {
+    "message": "بإذنك، تُرسل ملفات تعريف الارتباط المطابقة إلى المساعد المحلي فقط."
+  },
+  "local": {
+    "message": "الحفظ على هذا الجهاز"
+  },
+  "manual": {
+    "message": "لم تجد الفيديو؟"
+  },
+  "folder": {
+    "message": "فتح مجلد التنزيلات"
+  },
+  "clear": {
+    "message": "مسح النتائج"
+  },
+  "help": {
+    "message": "المساعدة"
+  },
+  "video": {
+    "message": "فيديو"
+  },
+  "download": {
+    "message": "تنزيل"
+  },
+  "starting": {
+    "message": "جارٍ البدء"
+  },
+  "queued": {
+    "message": "في الانتظار"
+  },
+  "downloading": {
+    "message": "جارٍ التنزيل"
+  },
+  "done": {
+    "message": "تم الحفظ"
+  },
+  "cancelled": {
+    "message": "تم الإلغاء"
+  },
+  "failed": {
+    "message": "تعذّر التنزيل"
+  },
+  "rename": {
+    "message": "تغيير اسم الملف"
+  },
+  "hide": {
+    "message": "إخفاء الفيديو"
+  },
+  "best": {
+    "message": "أفضل جودة"
+  },
+  "quality": {
+    "message": "الحد الأقصى للجودة"
+  },
+  "visible": {
+    "message": "ظاهر الآن"
+  },
+  "post": {
+    "message": "عرض المنشور"
+  },
+  "cancel": {
+    "message": "إلغاء"
+  },
+  "reveal": {
+    "message": "عرض في المجلد"
+  },
+  "remove": {
+    "message": "إزالة السجل والاحتفاظ بالملف"
+  },
+  "emptyHistory": {
+    "message": "لا توجد تنزيلات بعد."
+  },
+  "waiting": {
+    "message": "في انتظار الفيديو"
+  },
+  "tip": {
+    "message": "شغّل الفيديو لبضع ثوانٍ ثم أعد الفحص."
+  },
+  "intro": {
+    "message": "اعثر على مقاطع الفيديو في صفحات الويب واحفظها على جهازك بصيغة MP4."
+  },
+  "setup": {
+    "message": "شغّل برنامج تثبيت Windows أو فك ضغط حزمة Mac وانقر مرتين على Install StreamCatch.command. يلزم اتصال بالإنترنت."
+  },
+  "load": {
+    "message": "افتح chrome://extensions وفعّل وضع المطوّر ثم اختر تحميل إضافة غير مضغوطة وحدّد مجلد extension المميز."
+  },
+  "play": {
+    "message": "شغّل الفيديو وافتح StreamCatch واختر اسم الملف والجودة ثم اضغط على تنزيل. أبقِ المتصفح مفتوحًا."
+  },
+  "switchLang": {
+    "message": "اختر لغتك من رمز الكرة الأرضية أعلى النافذة. يُحفظ اختيارك على هذا الجهاز."
+  },
+  "drm": {
+    "message": "الفيديو المحمي بنظام DRM غير مدعوم. نزّل فقط ما يُسمح لك بتنزيله."
+  },
+  "retry": {
+    "message": "حدّث الصفحة الأصلية وشغّل الفيديو ثم أعد الفحص."
+  },
+  "checking": {
+    "message": "جارٍ فحص الفيديو"
+  },
+  "convert": {
+    "message": "جارٍ التحويل إلى MP4"
+  },
+  "denied": {
+    "message": "تحقق من صلاحية الوصول إلى الموقع واسمح باستخدام الجلسة عند الحاجة."
+  },
+  "restart": {
+    "message": "انقطع التنزيل. أعد تشغيله."
+  },
+  "full": {
+    "message": "قائمة الانتظار ممتلئة. انتظر اكتمال أحد التنزيلات."
+  },
+  "browser": {
+    "message": "تنزيل عبر المتصفح"
+  },
+  "copy": {
+    "message": "نسخ الرابط"
+  },
+  "source": {
+    "message": "المصدر"
+  },
+  "duration": {
+    "message": "المدة"
+  },
+  "format": {
+    "message": "الصيغة"
+  },
+  "filename": {
+    "message": "اسم الملف"
+  },
+  "original": {
+    "message": "الأصل"
+  },
+  "save": {
+    "message": "حفظ باسم…"
+  },
+  "paste": {
+    "message": "ألصق رابط الفيديو أو الصفحة"
+  },
+  "open": {
+    "message": "فتح الصفحة"
+  },
+  "analyze": {
+    "message": "تحليل"
+  },
+  "keep": {
+    "message": "أبقِ هذه الصفحة مفتوحة أثناء التنزيل عبر المتصفح."
+  },
+  "appName": {
+    "message": "StreamCatch · تنزيل الفيديو"
+  }
+}

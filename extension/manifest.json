@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "StreamCatch · 视频下载助手",
-  "version": "1.4.2",
-  "description": "发现网页视频，下载 MP4、WebM、HLS；可选本地助手支持 DASH、音画合并和更多网站。",
+  "name": "__MSG_appName__",
+  "version": "1.5.0",
+  "description": "__MSG_intro__",
   "minimum_chrome_version": "120",
   "permissions": [
     "activeTab",
@@ -26,7 +26,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "StreamCatch 视频下载助手",
+    "default_title": "__MSG_appName__",
     "default_icon": {
       "16": "icons/16.png",
       "32": "icons/32.png"
@@ -58,5 +58,6 @@
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
   },
-  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAj6YASw7ZXlEwW10JX8IRdzSrt6O1AsCXLi0VQfyyQwZWNUZH2k7xaVEmXg2319zztg+2ih4RdkyXUg0ZjGzWAZcaPnL4JrAq9SIkPxL8nEagupDJSAz3WCXtlzOli6jPWaTAtk/5MJG8Y9lOdWrvbEfs5xQFDIyL/oT6qOYpo78zUcnZBszCsoLHvIKZjRjf/posKBeXsNLhe2CfjM7QrGH6jPt5wg+9KynkeUBhuB0smV9rkV9Q13Rw7HpCLppGXCWElimSi7t7Rs03OHuG/G7ifgml1Z66vDcl/hlnI8+28sDsQmJ+tnFQbfn7QihER521ct+LMxTVXObSP5tWUQIDAQAB"
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAj6YASw7ZXlEwW10JX8IRdzSrt6O1AsCXLi0VQfyyQwZWNUZH2k7xaVEmXg2319zztg+2ih4RdkyXUg0ZjGzWAZcaPnL4JrAq9SIkPxL8nEagupDJSAz3WCXtlzOli6jPWaTAtk/5MJG8Y9lOdWrvbEfs5xQFDIyL/oT6qOYpo78zUcnZBszCsoLHvIKZjRjf/posKBeXsNLhe2CfjM7QrGH6jPt5wg+9KynkeUBhuB0smV9rkV9Q13Rw7HpCLppGXCWElimSi7t7Rs03OHuG/G7ifgml1Z66vDcl/hlnI8+28sDsQmJ+tnFQbfn7QihER521ct+LMxTVXObSP5tWUQIDAQAB",
+  "default_locale": "en"
 }

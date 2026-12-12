@@ -1,0 +1,197 @@
+{
+  "language": {
+    "message": "Sprache"
+  },
+  "auto": {
+    "message": "Browsersprache"
+  },
+  "tagline": {
+    "message": "Video-Downloader"
+  },
+  "connecting": {
+    "message": "Verbinden…"
+  },
+  "connected": {
+    "message": "Helfer verbunden"
+  },
+  "missing": {
+    "message": "Helfer offline"
+  },
+  "install": {
+    "message": "Installieren"
+  },
+  "reconnect": {
+    "message": "Neu verbinden"
+  },
+  "videos": {
+    "message": "Videos auf dieser Seite"
+  },
+  "scan": {
+    "message": "Neu suchen"
+  },
+  "history": {
+    "message": "Downloads"
+  },
+  "continues": {
+    "message": "Downloads laufen nach dem Schließen weiter"
+  },
+  "settings": {
+    "message": "Download-Einstellungen"
+  },
+  "login": {
+    "message": "Anmeldung dieser Website verwenden"
+  },
+  "privacy": {
+    "message": "Mit deiner Zustimmung erhält nur der lokale Helfer die passenden Cookies."
+  },
+  "local": {
+    "message": "Lokal gespeichert"
+  },
+  "manual": {
+    "message": "Kein Video gefunden?"
+  },
+  "folder": {
+    "message": "Downloadordner öffnen"
+  },
+  "clear": {
+    "message": "Suchergebnisse löschen"
+  },
+  "help": {
+    "message": "Hilfe"
+  },
+  "video": {
+    "message": "Video"
+  },
+  "download": {
+    "message": "Herunterladen"
+  },
+  "starting": {
+    "message": "Startet…"
+  },
+  "queued": {
+    "message": "Wartet"
+  },
+  "downloading": {
+    "message": "Wird geladen"
+  },
+  "done": {
+    "message": "Gespeichert"
+  },
+  "cancelled": {
+    "message": "Abgebrochen"
+  },
+  "failed": {
+    "message": "Download fehlgeschlagen"
+  },
+  "rename": {
+    "message": "Datei umbenennen"
+  },
+  "hide": {
+    "message": "Video ausblenden"
+  },
+  "best": {
+    "message": "Beste Qualität"
+  },
+  "quality": {
+    "message": "Maximale Qualität"
+  },
+  "visible": {
+    "message": "Sichtbar"
+  },
+  "post": {
+    "message": "Beitrag öffnen"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "reveal": {
+    "message": "Im Ordner anzeigen"
+  },
+  "remove": {
+    "message": "Eintrag entfernen und Datei behalten"
+  },
+  "emptyHistory": {
+    "message": "Noch keine Downloads."
+  },
+  "waiting": {
+    "message": "Warten auf Video"
+  },
+  "tip": {
+    "message": "Spiele das Video kurz ab und suche erneut."
+  },
+  "intro": {
+    "message": "Videos auf Webseiten finden und lokal als MP4 speichern."
+  },
+  "setup": {
+    "message": "Starte das Windows-Installationsprogramm oder entpacke das Mac-Archiv und doppelklicke auf Install StreamCatch.command. Internetzugang ist erforderlich."
+  },
+  "load": {
+    "message": "Öffne chrome://extensions, aktiviere den Entwicklermodus, klicke auf „Entpackte Erweiterung laden“ und wähle den markierten Ordner extension."
+  },
+  "play": {
+    "message": "Spiele das Video ab, öffne StreamCatch, wähle Dateiname und Qualität und klicke auf „Herunterladen“. Lass den Browser geöffnet."
+  },
+  "switchLang": {
+    "message": "Über das Globussymbol oben kannst du die Sprache wählen. Die Einstellung wird lokal gespeichert."
+  },
+  "drm": {
+    "message": "Videos mit DRM werden nicht unterstützt. Lade nur Videos herunter, für die du die Berechtigung hast."
+  },
+  "retry": {
+    "message": "Lade die Seite neu, starte das Video und suche erneut."
+  },
+  "checking": {
+    "message": "Medien werden geprüft"
+  },
+  "convert": {
+    "message": "MP4-Konvertierung"
+  },
+  "denied": {
+    "message": "Prüfe die Zugriffsrechte und erlaube ggf. die Nutzung der Anmeldung."
+  },
+  "restart": {
+    "message": "Download unterbrochen. Starte ihn erneut."
+  },
+  "full": {
+    "message": "Warteschlange voll. Bitte warten."
+  },
+  "browser": {
+    "message": "Browser-Download"
+  },
+  "copy": {
+    "message": "Link kopieren"
+  },
+  "source": {
+    "message": "Quelle"
+  },
+  "duration": {
+    "message": "Dauer"
+  },
+  "format": {
+    "message": "Format"
+  },
+  "filename": {
+    "message": "Dateiname"
+  },
+  "original": {
+    "message": "Original"
+  },
+  "save": {
+    "message": "Speichern unter…"
+  },
+  "paste": {
+    "message": "Video- oder Seiten-URL einfügen"
+  },
+  "open": {
+    "message": "Seite öffnen"
+  },
+  "analyze": {
+    "message": "Analysieren"
+  },
+  "keep": {
+    "message": "Lass diese Seite während des Browser-Downloads geöffnet."
+  },
+  "appName": {
+    "message": "StreamCatch · Video-Downloader"
+  }
+}

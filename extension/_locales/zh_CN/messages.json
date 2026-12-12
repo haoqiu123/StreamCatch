@@ -1,0 +1,197 @@
+{
+  "language": {
+    "message": "语言"
+  },
+  "auto": {
+    "message": "跟随浏览器"
+  },
+  "tagline": {
+    "message": "视频下载助手"
+  },
+  "connecting": {
+    "message": "正在连接…"
+  },
+  "connected": {
+    "message": "本地助手已连接"
+  },
+  "missing": {
+    "message": "本地助手未连接"
+  },
+  "install": {
+    "message": "安装"
+  },
+  "reconnect": {
+    "message": "重新连接"
+  },
+  "videos": {
+    "message": "当前页面的视频"
+  },
+  "scan": {
+    "message": "重新检测"
+  },
+  "history": {
+    "message": "下载记录"
+  },
+  "continues": {
+    "message": "关闭弹窗后，下载仍会继续"
+  },
+  "settings": {
+    "message": "下载设置"
+  },
+  "login": {
+    "message": "使用当前网站的登录状态"
+  },
+  "privacy": {
+    "message": "经你授权后，仅将匹配的 Cookie 交给本地助手。"
+  },
+  "local": {
+    "message": "文件保存在本机"
+  },
+  "manual": {
+    "message": "没有检测到？"
+  },
+  "folder": {
+    "message": "打开下载文件夹"
+  },
+  "clear": {
+    "message": "清空当前页面的检测结果"
+  },
+  "help": {
+    "message": "使用指南"
+  },
+  "video": {
+    "message": "视频"
+  },
+  "download": {
+    "message": "下载"
+  },
+  "starting": {
+    "message": "正在开始"
+  },
+  "queued": {
+    "message": "排队中"
+  },
+  "downloading": {
+    "message": "下载中"
+  },
+  "done": {
+    "message": "已保存"
+  },
+  "cancelled": {
+    "message": "已取消"
+  },
+  "failed": {
+    "message": "下载失败"
+  },
+  "rename": {
+    "message": "修改文件名"
+  },
+  "hide": {
+    "message": "隐藏此视频"
+  },
+  "best": {
+    "message": "最佳画质"
+  },
+  "quality": {
+    "message": "最高画质"
+  },
+  "visible": {
+    "message": "当前可见"
+  },
+  "post": {
+    "message": "查看帖子"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "reveal": {
+    "message": "在文件夹中显示"
+  },
+  "remove": {
+    "message": "移除记录并保留文件"
+  },
+  "emptyHistory": {
+    "message": "还没有下载记录。"
+  },
+  "waiting": {
+    "message": "等待视频出现"
+  },
+  "tip": {
+    "message": "播放几秒视频，再点「重新检测」。"
+  },
+  "intro": {
+    "message": "识别网页视频，合并音画并保存为本地 MP4。"
+  },
+  "setup": {
+    "message": "Windows 直接运行安装程序。Mac 解压后双击 Install StreamCatch.command。安装时需要联网。"
+  },
+  "load": {
+    "message": "在 Chrome 打开 chrome://extensions，开启「开发者模式」，点击「加载已解压的扩展程序」，选择安装器选中的 extension 文件夹。"
+  },
+  "play": {
+    "message": "播放视频，打开 StreamCatch，按需改名、选择最高画质并点击「下载」。下载期间请保持浏览器运行。"
+  },
+  "switchLang": {
+    "message": "点击弹窗顶部的地球图标选择语言，偏好会保存在本机。"
+  },
+  "drm": {
+    "message": "不支持受 DRM 保护的视频。请仅保存你有权下载的内容。"
+  },
+  "retry": {
+    "message": "刷新原网页，播放视频后重新检测。"
+  },
+  "checking": {
+    "message": "正在检查音画"
+  },
+  "convert": {
+    "message": "正在转换为 MP4"
+  },
+  "denied": {
+    "message": "请确认原网页有访问权限，必要时授权使用登录状态。"
+  },
+  "restart": {
+    "message": "下载已中断，请重新下载。"
+  },
+  "full": {
+    "message": "队列已满，请等待当前下载完成。"
+  },
+  "browser": {
+    "message": "浏览器下载"
+  },
+  "copy": {
+    "message": "复制链接"
+  },
+  "source": {
+    "message": "视频来源"
+  },
+  "duration": {
+    "message": "时长"
+  },
+  "format": {
+    "message": "格式"
+  },
+  "filename": {
+    "message": "文件名"
+  },
+  "original": {
+    "message": "原始画质"
+  },
+  "save": {
+    "message": "另存为…"
+  },
+  "paste": {
+    "message": "粘贴视频或网页链接"
+  },
+  "open": {
+    "message": "打开原网页"
+  },
+  "analyze": {
+    "message": "解析链接"
+  },
+  "keep": {
+    "message": "使用浏览器下载时请保持此页打开。"
+  },
+  "appName": {
+    "message": "StreamCatch · 视频下载助手"
+  }
+}

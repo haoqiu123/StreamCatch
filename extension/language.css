@@ -1,0 +1,7 @@
+.language-picker{display:inline-flex;align-items:center;gap:7px;border:1px solid #8793a35c;border-radius:9px;padding:7px 9px;font-size:12px;font-weight:500;position:relative;white-space:nowrap;cursor:pointer;color:inherit;line-height:1.3}
+.language-picker:hover,.language-picker:focus-within{border-color:#15acdf;background:#15acdf12}
+.language-picker:focus-within{outline:2px solid #15acdf;outline-offset:2px}
+.language-picker svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.6;fill:none}
+.language-picker svg:last-of-type{width:13px;height:13px}
+.language-picker select{opacity:0;cursor:pointer;position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0}
+[dir=rtl] .brand strong,code,.duration,#site,#source,.format-tag{direction:ltr;unicode-bidi:isolate}

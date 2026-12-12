@@ -1,0 +1,197 @@
+{
+  "language": {
+    "message": "言語"
+  },
+  "auto": {
+    "message": "ブラウザに合わせる"
+  },
+  "tagline": {
+    "message": "動画ダウンローダー"
+  },
+  "connecting": {
+    "message": "接続中…"
+  },
+  "connected": {
+    "message": "ヘルパー接続済み"
+  },
+  "missing": {
+    "message": "ヘルパー未接続"
+  },
+  "install": {
+    "message": "インストール"
+  },
+  "reconnect": {
+    "message": "再接続"
+  },
+  "videos": {
+    "message": "このページの動画"
+  },
+  "scan": {
+    "message": "再検出"
+  },
+  "history": {
+    "message": "ダウンロード履歴"
+  },
+  "continues": {
+    "message": "この画面を閉じてもダウンロードは続きます"
+  },
+  "settings": {
+    "message": "ダウンロード設定"
+  },
+  "login": {
+    "message": "このサイトのログイン状態を使用"
+  },
+  "privacy": {
+    "message": "許可すると、該当する Cookie のみが端末内のヘルパーに渡されます。"
+  },
+  "local": {
+    "message": "端末に保存"
+  },
+  "manual": {
+    "message": "動画が見つからない場合"
+  },
+  "folder": {
+    "message": "保存先を開く"
+  },
+  "clear": {
+    "message": "検出結果を消去"
+  },
+  "help": {
+    "message": "使い方"
+  },
+  "video": {
+    "message": "動画"
+  },
+  "download": {
+    "message": "ダウンロード"
+  },
+  "starting": {
+    "message": "準備中"
+  },
+  "queued": {
+    "message": "待機中"
+  },
+  "downloading": {
+    "message": "ダウンロード中"
+  },
+  "done": {
+    "message": "保存済み"
+  },
+  "cancelled": {
+    "message": "キャンセル済み"
+  },
+  "failed": {
+    "message": "ダウンロード失敗"
+  },
+  "rename": {
+    "message": "ファイル名を変更"
+  },
+  "hide": {
+    "message": "動画を隠す"
+  },
+  "best": {
+    "message": "最高画質"
+  },
+  "quality": {
+    "message": "画質の上限"
+  },
+  "visible": {
+    "message": "表示中"
+  },
+  "post": {
+    "message": "投稿を見る"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "reveal": {
+    "message": "フォルダに表示"
+  },
+  "remove": {
+    "message": "ファイルを残して履歴を削除"
+  },
+  "emptyHistory": {
+    "message": "履歴はありません。"
+  },
+  "waiting": {
+    "message": "動画を待っています"
+  },
+  "tip": {
+    "message": "動画を数秒再生し、「再検出」を押してください。"
+  },
+  "intro": {
+    "message": "ウェブページの動画を検出し、MP4 として端末に保存します。"
+  },
+  "setup": {
+    "message": "Windows ではインストーラーを実行します。Mac では解凍して Install StreamCatch.command をダブルクリックします。ネット接続が必要です。"
+  },
+  "load": {
+    "message": "Chrome で chrome://extensions を開き、デベロッパー モードを有効にして「パッケージ化されていない拡張機能を読み込む」から選択表示された extension フォルダを指定します。"
+  },
+  "play": {
+    "message": "動画を再生し、StreamCatch でファイル名と画質の上限を設定して「ダウンロード」を押します。ブラウザは開いたままにしてください。"
+  },
+  "switchLang": {
+    "message": "ポップアップ上部の地球アイコンで言語を選択できます。設定は端末に保存されます。"
+  },
+  "drm": {
+    "message": "DRM 保護動画には対応していません。保存が許可された動画のみダウンロードしてください。"
+  },
+  "retry": {
+    "message": "元のページを更新し、動画を再生して再検出してください。"
+  },
+  "checking": {
+    "message": "動画を確認中"
+  },
+  "convert": {
+    "message": "MP4 に変換中"
+  },
+  "denied": {
+    "message": "サイトのアクセス権を確認し、必要に応じてログイン状態の使用を許可してください。"
+  },
+  "restart": {
+    "message": "中断されました。再度ダウンロードしてください。"
+  },
+  "full": {
+    "message": "キューがいっぱいです。しばらくお待ちください。"
+  },
+  "browser": {
+    "message": "ブラウザで保存"
+  },
+  "copy": {
+    "message": "リンクをコピー"
+  },
+  "source": {
+    "message": "取得元"
+  },
+  "duration": {
+    "message": "再生時間"
+  },
+  "format": {
+    "message": "形式"
+  },
+  "filename": {
+    "message": "ファイル名"
+  },
+  "original": {
+    "message": "オリジナル"
+  },
+  "save": {
+    "message": "名前を付けて保存…"
+  },
+  "paste": {
+    "message": "動画またはページの URL を貼り付け"
+  },
+  "open": {
+    "message": "元のページを開く"
+  },
+  "analyze": {
+    "message": "解析"
+  },
+  "keep": {
+    "message": "ブラウザで保存する間はこのページを開いたままにしてください。"
+  },
+  "appName": {
+    "message": "StreamCatch · 動画ダウンローダー"
+  }
+}

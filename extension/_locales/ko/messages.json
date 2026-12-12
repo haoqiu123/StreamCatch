@@ -1,0 +1,197 @@
+{
+  "language": {
+    "message": "언어"
+  },
+  "auto": {
+    "message": "브라우저 기본값"
+  },
+  "tagline": {
+    "message": "동영상 다운로더"
+  },
+  "connecting": {
+    "message": "연결 중…"
+  },
+  "connected": {
+    "message": "도우미 연결됨"
+  },
+  "missing": {
+    "message": "도우미 연결 안 됨"
+  },
+  "install": {
+    "message": "설치"
+  },
+  "reconnect": {
+    "message": "다시 연결"
+  },
+  "videos": {
+    "message": "이 페이지의 동영상"
+  },
+  "scan": {
+    "message": "다시 검색"
+  },
+  "history": {
+    "message": "다운로드 기록"
+  },
+  "continues": {
+    "message": "팝업을 닫아도 다운로드가 계속됩니다"
+  },
+  "settings": {
+    "message": "다운로드 설정"
+  },
+  "login": {
+    "message": "이 사이트의 로그인 상태 사용"
+  },
+  "privacy": {
+    "message": "허용하면 일치하는 쿠키만 로컬 도우미에 전달됩니다."
+  },
+  "local": {
+    "message": "이 기기에 저장"
+  },
+  "manual": {
+    "message": "동영상이 없나요?"
+  },
+  "folder": {
+    "message": "다운로드 폴더 열기"
+  },
+  "clear": {
+    "message": "검색 결과 지우기"
+  },
+  "help": {
+    "message": "도움말"
+  },
+  "video": {
+    "message": "동영상"
+  },
+  "download": {
+    "message": "다운로드"
+  },
+  "starting": {
+    "message": "시작 중"
+  },
+  "queued": {
+    "message": "대기 중"
+  },
+  "downloading": {
+    "message": "다운로드 중"
+  },
+  "done": {
+    "message": "저장됨"
+  },
+  "cancelled": {
+    "message": "취소됨"
+  },
+  "failed": {
+    "message": "다운로드 실패"
+  },
+  "rename": {
+    "message": "파일 이름 변경"
+  },
+  "hide": {
+    "message": "숨기기"
+  },
+  "best": {
+    "message": "최고 화질"
+  },
+  "quality": {
+    "message": "최대 화질"
+  },
+  "visible": {
+    "message": "화면에 표시됨"
+  },
+  "post": {
+    "message": "게시물 보기"
+  },
+  "cancel": {
+    "message": "취소"
+  },
+  "reveal": {
+    "message": "폴더에서 보기"
+  },
+  "remove": {
+    "message": "파일을 유지하고 기록 삭제"
+  },
+  "emptyHistory": {
+    "message": "다운로드 기록이 없습니다."
+  },
+  "waiting": {
+    "message": "동영상 대기 중"
+  },
+  "tip": {
+    "message": "동영상을 몇 초 재생한 다음 다시 검색하세요."
+  },
+  "intro": {
+    "message": "웹페이지의 동영상을 찾아 기기에 MP4로 저장합니다."
+  },
+  "setup": {
+    "message": "Windows에서는 설치 프로그램을 실행하세요. Mac에서는 압축을 풀고 Install StreamCatch.command를 두 번 클릭하세요. 인터넷 연결이 필요합니다."
+  },
+  "load": {
+    "message": "Chrome에서 chrome://extensions를 열고 개발자 모드를 켠 후 ‘압축해제된 확장 프로그램을 로드합니다’를 눌러 표시된 extension 폴더를 선택하세요."
+  },
+  "play": {
+    "message": "동영상을 재생하고 StreamCatch에서 파일 이름과 최대 화질을 정한 뒤 다운로드를 누르세요. 브라우저를 열어 두세요."
+  },
+  "switchLang": {
+    "message": "팝업 상단의 지구본에서 언어를 선택하세요. 설정은 기기에 저장됩니다."
+  },
+  "drm": {
+    "message": "DRM 보호 동영상은 지원하지 않습니다. 다운로드 권한이 있는 동영상만 저장하세요."
+  },
+  "retry": {
+    "message": "원래 페이지를 새로고침하고 동영상을 재생한 후 다시 검색하세요."
+  },
+  "checking": {
+    "message": "미디어 확인 중"
+  },
+  "convert": {
+    "message": "MP4로 변환 중"
+  },
+  "denied": {
+    "message": "사이트 접근 권한을 확인하고 필요하면 로그인 상태 사용을 허용하세요."
+  },
+  "restart": {
+    "message": "중단되었습니다. 다시 다운로드하세요."
+  },
+  "full": {
+    "message": "대기열이 가득 찼습니다. 잠시 기다리세요."
+  },
+  "browser": {
+    "message": "브라우저 다운로드"
+  },
+  "copy": {
+    "message": "링크 복사"
+  },
+  "source": {
+    "message": "출처"
+  },
+  "duration": {
+    "message": "길이"
+  },
+  "format": {
+    "message": "형식"
+  },
+  "filename": {
+    "message": "파일 이름"
+  },
+  "original": {
+    "message": "원본"
+  },
+  "save": {
+    "message": "다른 이름으로 저장…"
+  },
+  "paste": {
+    "message": "동영상 또는 페이지 URL 붙여넣기"
+  },
+  "open": {
+    "message": "원래 페이지 열기"
+  },
+  "analyze": {
+    "message": "분석"
+  },
+  "keep": {
+    "message": "브라우저에서 다운로드하는 동안 이 페이지를 열어 두세요."
+  },
+  "appName": {
+    "message": "StreamCatch · 동영상 다운로더"
+  }
+}

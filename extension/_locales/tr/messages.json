@@ -1,0 +1,197 @@
+{
+  "language": {
+    "message": "Dil"
+  },
+  "auto": {
+    "message": "Tarayıcı dili"
+  },
+  "tagline": {
+    "message": "Video indirici"
+  },
+  "connecting": {
+    "message": "Bağlanıyor…"
+  },
+  "connected": {
+    "message": "Yardımcı bağlı"
+  },
+  "missing": {
+    "message": "Yardımcı bağlı değil"
+  },
+  "install": {
+    "message": "Kur"
+  },
+  "reconnect": {
+    "message": "Yeniden bağlan"
+  },
+  "videos": {
+    "message": "Bu sayfadaki videolar"
+  },
+  "scan": {
+    "message": "Yeniden tara"
+  },
+  "history": {
+    "message": "İndirmeler"
+  },
+  "continues": {
+    "message": "Pencereyi kapatsanız da indirme sürer"
+  },
+  "settings": {
+    "message": "İndirme ayarları"
+  },
+  "login": {
+    "message": "Bu sitenin oturumunu kullan"
+  },
+  "privacy": {
+    "message": "İzninizle ilgili çerezler yalnızca yerel yardımcıya iletilir."
+  },
+  "local": {
+    "message": "Bu cihaza kaydedilir"
+  },
+  "manual": {
+    "message": "Video bulunamadı mı?"
+  },
+  "folder": {
+    "message": "İndirme klasörünü aç"
+  },
+  "clear": {
+    "message": "Sonuçları temizle"
+  },
+  "help": {
+    "message": "Yardım"
+  },
+  "video": {
+    "message": "Video"
+  },
+  "download": {
+    "message": "İndir"
+  },
+  "starting": {
+    "message": "Başlatılıyor"
+  },
+  "queued": {
+    "message": "Sırada"
+  },
+  "downloading": {
+    "message": "İndiriliyor"
+  },
+  "done": {
+    "message": "Kaydedildi"
+  },
+  "cancelled": {
+    "message": "İptal edildi"
+  },
+  "failed": {
+    "message": "İndirme başarısız"
+  },
+  "rename": {
+    "message": "Dosyayı yeniden adlandır"
+  },
+  "hide": {
+    "message": "Videoyu gizle"
+  },
+  "best": {
+    "message": "En iyi"
+  },
+  "quality": {
+    "message": "En yüksek kalite"
+  },
+  "visible": {
+    "message": "Görünür"
+  },
+  "post": {
+    "message": "Gönderiyi gör"
+  },
+  "cancel": {
+    "message": "İptal"
+  },
+  "reveal": {
+    "message": "Klasörde göster"
+  },
+  "remove": {
+    "message": "Kaydı kaldır ve dosyayı sakla"
+  },
+  "emptyHistory": {
+    "message": "Henüz indirme yok."
+  },
+  "waiting": {
+    "message": "Video bekleniyor"
+  },
+  "tip": {
+    "message": "Videoyu birkaç saniye oynatıp yeniden tarayın."
+  },
+  "intro": {
+    "message": "Web sayfalarındaki videoları bulup cihazınıza MP4 olarak kaydedin."
+  },
+  "setup": {
+    "message": "Windows yükleyicisini çalıştırın veya Mac paketini açıp Install StreamCatch.command dosyasına çift tıklayın. İnternet gerekir."
+  },
+  "load": {
+    "message": "chrome://extensions sayfasında geliştirici modunu açın, “Paketlenmemiş öğe yükle” seçeneğine tıklayıp vurgulanan extension klasörünü seçin."
+  },
+  "play": {
+    "message": "Videoyu oynatın, StreamCatch’i açın, dosya adını ve kaliteyi seçip İndir’e tıklayın. Tarayıcıyı açık tutun."
+  },
+  "switchLang": {
+    "message": "Üstteki dünya simgesinden dili seçin. Tercihiniz bu cihazda saklanır."
+  },
+  "drm": {
+    "message": "DRM korumalı videolar desteklenmez. Yalnızca indirme izniniz olan videoları kaydedin."
+  },
+  "retry": {
+    "message": "Sayfayı yenileyip videoyu oynatın ve yeniden tarayın."
+  },
+  "checking": {
+    "message": "Video denetleniyor"
+  },
+  "convert": {
+    "message": "MP4’e dönüştürülüyor"
+  },
+  "denied": {
+    "message": "Site erişimini kontrol edin ve gerekirse oturum izni verin."
+  },
+  "restart": {
+    "message": "İndirme kesildi. Yeniden başlatın."
+  },
+  "full": {
+    "message": "Sıra dolu. Bir indirmenin bitmesini bekleyin."
+  },
+  "browser": {
+    "message": "Tarayıcıdan indir"
+  },
+  "copy": {
+    "message": "Bağlantıyı kopyala"
+  },
+  "source": {
+    "message": "Kaynak"
+  },
+  "duration": {
+    "message": "Süre"
+  },
+  "format": {
+    "message": "Biçim"
+  },
+  "filename": {
+    "message": "Dosya adı"
+  },
+  "original": {
+    "message": "Orijinal"
+  },
+  "save": {
+    "message": "Farklı kaydet…"
+  },
+  "paste": {
+    "message": "Video veya sayfa adresini yapıştırın"
+  },
+  "open": {
+    "message": "Sayfayı aç"
+  },
+  "analyze": {
+    "message": "İncele"
+  },
+  "keep": {
+    "message": "Tarayıcıdan indirirken bu sayfayı açık tutun."
+  },
+  "appName": {
+    "message": "StreamCatch · Video indirici"
+  }
+}

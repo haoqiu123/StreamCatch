@@ -1,0 +1,197 @@
+{
+  "language": {
+    "message": "Språk"
+  },
+  "auto": {
+    "message": "Webbläsarens språk"
+  },
+  "tagline": {
+    "message": "Videohämtare"
+  },
+  "connecting": {
+    "message": "Ansluter…"
+  },
+  "connected": {
+    "message": "Hjälpprogram anslutet"
+  },
+  "missing": {
+    "message": "Hjälpprogram frånkopplat"
+  },
+  "install": {
+    "message": "Installera"
+  },
+  "reconnect": {
+    "message": "Anslut igen"
+  },
+  "videos": {
+    "message": "Videor på sidan"
+  },
+  "scan": {
+    "message": "Sök igen"
+  },
+  "history": {
+    "message": "Hämtningar"
+  },
+  "continues": {
+    "message": "Hämtningen fortsätter när du stänger fönstret"
+  },
+  "settings": {
+    "message": "Inställningar för hämtning"
+  },
+  "login": {
+    "message": "Använd webbplatsens inloggning"
+  },
+  "privacy": {
+    "message": "Med ditt tillstånd får endast det lokala hjälpprogrammet matchande kakor."
+  },
+  "local": {
+    "message": "Sparas på enheten"
+  },
+  "manual": {
+    "message": "Ingen video?"
+  },
+  "folder": {
+    "message": "Öppna hämtningsmappen"
+  },
+  "clear": {
+    "message": "Rensa sökresultat"
+  },
+  "help": {
+    "message": "Hjälp"
+  },
+  "video": {
+    "message": "Video"
+  },
+  "download": {
+    "message": "Hämta"
+  },
+  "starting": {
+    "message": "Startar"
+  },
+  "queued": {
+    "message": "I kö"
+  },
+  "downloading": {
+    "message": "Hämtar"
+  },
+  "done": {
+    "message": "Sparad"
+  },
+  "cancelled": {
+    "message": "Avbruten"
+  },
+  "failed": {
+    "message": "Hämtningen misslyckades"
+  },
+  "rename": {
+    "message": "Byt filnamn"
+  },
+  "hide": {
+    "message": "Dölj video"
+  },
+  "best": {
+    "message": "Bästa möjliga"
+  },
+  "quality": {
+    "message": "Högsta kvalitet"
+  },
+  "visible": {
+    "message": "Synlig"
+  },
+  "post": {
+    "message": "Visa inlägg"
+  },
+  "cancel": {
+    "message": "Avbryt"
+  },
+  "reveal": {
+    "message": "Visa i mapp"
+  },
+  "remove": {
+    "message": "Ta bort posten och behåll filen"
+  },
+  "emptyHistory": {
+    "message": "Inga hämtningar än."
+  },
+  "waiting": {
+    "message": "Väntar på video"
+  },
+  "tip": {
+    "message": "Spela upp videon i några sekunder och sök igen."
+  },
+  "intro": {
+    "message": "Hitta videor på webbsidor och spara dem lokalt som MP4."
+  },
+  "setup": {
+    "message": "Kör installationsprogrammet för Windows eller packa upp Mac-paketet och dubbelklicka på Install StreamCatch.command. Internet krävs."
+  },
+  "load": {
+    "message": "Öppna chrome://extensions, aktivera utvecklarläget, klicka på ”Läs in okomprimerat” och välj den markerade mappen extension."
+  },
+  "play": {
+    "message": "Spela upp videon, öppna StreamCatch, välj filnamn och kvalitet och klicka på Hämta. Håll webbläsaren öppen."
+  },
+  "switchLang": {
+    "message": "Välj språk med jordgloben högst upp. Valet sparas på enheten."
+  },
+  "drm": {
+    "message": "Videor med DRM stöds inte. Hämta bara videor du har tillstånd att spara."
+  },
+  "retry": {
+    "message": "Uppdatera sidan, spela upp videon och sök igen."
+  },
+  "checking": {
+    "message": "Kontrollerar video"
+  },
+  "convert": {
+    "message": "Konverterar till MP4"
+  },
+  "denied": {
+    "message": "Kontrollera åtkomsten till sidan och tillåt vid behov inloggningssessionen."
+  },
+  "restart": {
+    "message": "Hämtningen avbröts. Starta igen."
+  },
+  "full": {
+    "message": "Kön är full. Vänta tills en hämtning är klar."
+  },
+  "browser": {
+    "message": "Hämta i webbläsaren"
+  },
+  "copy": {
+    "message": "Kopiera länk"
+  },
+  "source": {
+    "message": "Källa"
+  },
+  "duration": {
+    "message": "Längd"
+  },
+  "format": {
+    "message": "Format"
+  },
+  "filename": {
+    "message": "Filnamn"
+  },
+  "original": {
+    "message": "Original"
+  },
+  "save": {
+    "message": "Spara som…"
+  },
+  "paste": {
+    "message": "Klistra in video- eller sidadressen"
+  },
+  "open": {
+    "message": "Öppna sidan"
+  },
+  "analyze": {
+    "message": "Analysera"
+  },
+  "keep": {
+    "message": "Håll sidan öppen när du hämtar via webbläsaren."
+  },
+  "appName": {
+    "message": "StreamCatch · Videohämtare"
+  }
+}

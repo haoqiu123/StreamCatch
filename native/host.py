@@ -20,14 +20,22 @@ import xml.etree.ElementTree as ET
 from urllib.parse import parse_qs, urlsplit, urljoin
 
 HOST = 'com.streamcatch.helper'
-os.environ['PATH'] = str(Path(sys.executable).parent) + ':/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:' + os.environ.get('PATH', '')
+WINDOWS = sys.platform == 'win32'
+BIN = Path(sys.executable).parent
+SEARCH = [str(BIN), str(BIN / 'Scripts')] if WINDOWS else [str(BIN), '/opt/homebrew/bin', '/usr/local/bin', '/usr/bin', '/bin']
+os.environ['PATH'] = os.pathsep.join(SEARCH + [os.environ.get('PATH', '')])
+os.environ['PYTHONUTF8'] = '1'
+if WINDOWS:
+    import msvcrt
+    for stream in (sys.stdin, sys.stdout):
+        msvcrt.setmode(stream.fileno(), os.O_BINARY)
 write_lock = threading.Lock()
 process_lock = threading.Lock()
 process = None
 worker = None
 cancelled = threading.Event()
 completed_files = []
-VERSION = '1.4.2'
+VERSION = '1.5.0'
 
 
 class DownloadCancelled(Exception):
@@ -216,7 +224,7 @@ def backup_media_info(info):
 def command(message, destination, cookie_path=None, info_path=None):
     binary = shutil.which('yt-dlp')
     if not binary or not shutil.which('ffmpeg'):
-        raise ValueError('未找到 yt-dlp 或 FFmpeg。请运行 Mac 助手安装脚本。')
+        raise ValueError('未找到 yt-dlp 或 FFmpeg。请运行 本地助手安装脚本。')
     url = valid_url(message.get('url'))
     # A googlevideo request may contain only one adaptive audio/video track.
     # Give yt-dlp the known YouTube page so it can select both tracks together.
@@ -237,7 +245,7 @@ def command(message, destination, cookie_path=None, info_path=None):
         raise ValueError('Unsupported quality')
     source_id = hashlib.sha256(url.encode('utf-8')).hexdigest()[:10]
     title = output_title(message.get('title')) or '%(title).150B'
-    args = [binary, '--ignore-config', '--no-plugin-dirs', '--no-cache-dir', '--no-playlist', '--no-overwrites', '--windows-filenames',
+    args = [binary, '--encoding', 'utf-8', '--ignore-config', '--no-plugin-dirs', '--no-cache-dir', '--no-playlist', '--no-overwrites', '--windows-filenames',
             '--no-colors', '--newline', '--progress', '--no-simulate', '--socket-timeout', '30',
             '--retries', '5', '--fragment-retries', '5', '--abort-on-unavailable-fragments',
             # Use a private intermediate that accepts real codec combinations.
@@ -262,7 +270,7 @@ def command(message, destination, cookie_path=None, info_path=None):
         args += ['--js-runtimes', 'node:' + shutil.which('node')]
     if hostname.endswith(('.instructure.com', '.instructuremedia.com')):
         if importlib.util.find_spec('curl_cffi') is None:
-            raise ValueError('Canvas 下载需要浏览器兼容网络组件，请更新 Mac 助手后重试。')
+            raise ValueError('Canvas 下载需要浏览器兼容网络组件，请更新 本地助手后重试。')
         args += ['--impersonate', 'chrome', '--extractor-args', 'generic:impersonate=chrome']
     context = message.get('requestHeaders') or {}
     if not isinstance(context, dict): raise ValueError('媒体请求信息无效。')
@@ -314,7 +322,7 @@ def browser_dash_info(message):
         from yt_dlp.extractor.common import InfoExtractor
         from yt_dlp.utils import parse_duration
     except ImportError:
-        raise ValueError('请更新 Mac 助手，安装浏览器清单解析组件。') from None
+        raise ValueError('请更新 本地助手，安装浏览器清单解析组件。') from None
     duration = parse_duration(root.get('mediaPresentationDuration'))
     if not duration or not 0 < duration <= 86400:
         raise ValueError('Canvas 清单时长无效或过长。')
@@ -368,7 +376,8 @@ def managed_process(args):
             raise DownloadCancelled()
         process = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                    text=True, encoding='utf-8', errors='replace', bufsize=1,
-                                   stdin=subprocess.DEVNULL, start_new_session=True)
+                                   stdin=subprocess.DEVNULL, start_new_session=not WINDOWS,
+                                   creationflags=subprocess.CREATE_NO_WINDOW if WINDOWS else 0)
         return process
 
 
@@ -489,14 +498,16 @@ def reveal_file(value):
     path = path.resolve(strict=True)
     if not path.is_relative_to(folder) or not path.is_file():
         raise ValueError('只能打开 StreamCatch 下载文件夹内的视频文件。')
-    subprocess.Popen(['/usr/bin/open', '-R', str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    command = [str(Path(os.environ['SystemRoot']) / 'explorer.exe'), '/select,', str(path)] if WINDOWS else ['/usr/bin/open', '-R', str(path)]
+    subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return str(path)
 
 
 def open_downloads():
     folder = Path.home() / 'Downloads' / 'StreamCatch'
     folder.mkdir(parents=True, exist_ok=True)
-    subprocess.Popen(['/usr/bin/open', str(folder)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    command = [str(Path(os.environ['SystemRoot']) / 'explorer.exe'), str(folder)] if WINDOWS else ['/usr/bin/open', str(folder)]
+    subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return str(folder)
 
 
@@ -505,6 +516,16 @@ def cancel():
     with process_lock:
         p = process
     if p and p.poll() is None:
+        if WINDOWS:
+            try:
+                subprocess.run([str(Path(os.environ['SystemRoot']) / 'System32/taskkill.exe'), '/PID', str(p.pid), '/T', '/F'],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5,
+                               creationflags=subprocess.CREATE_NO_WINDOW)
+            except (OSError, subprocess.TimeoutExpired):
+                pass
+            if p.poll() is None:
+                p.kill()
+            return
         try:
             os.killpg(p.pid, signal.SIGTERM)
         except ProcessLookupError:
@@ -546,17 +567,7 @@ def download(message):
             attempt_folder = stage / str(attempt)
             attempt_folder.mkdir(mode=0o700)
             args = command(message, attempt_folder, cookie_path, info_path)
-            with process_lock:
-                if cancelled.is_set():
-                    p = None
-                else:
-                    process = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                               text=True, encoding='utf-8', errors='replace', bufsize=1,
-                                               stdin=subprocess.DEVNULL, start_new_session=True)
-                    p = process
-            if p is None:
-                send({'type': 'cancelled'})
-                return
+            p = managed_process(args)
             files, errors = [], []
             for raw in p.stdout:
                 line = raw.strip()

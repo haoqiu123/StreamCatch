@@ -6,8 +6,12 @@
   const xMedia = globalThis.StreamCatchX;
   const pageMedia=globalThis.StreamCatchPage;
   let timer, lastMetadata = '{}', lastContexts = '[]', lastPage = location.href, resourceStart = 0;
+  let currentTitle='', staleTitle='';
   function syncPage() {
     if (lastPage === location.href) return;
+    if (pageMedia.asset(lastPage)?.key !== pageMedia.asset(location.href)?.key) {
+      staleTitle=currentTitle || staleTitle; currentTitle='';
+    }
     lastPage = location.href; resourceStart = performance.now();
     sent.clear(); lastMetadata = '{}'; lastContexts = '[]';
   }
@@ -44,28 +48,22 @@
     const elements = [...document.querySelectorAll('article img'), ...videos];
     for (const media of elements) {
       const poster = posterUrl(media.tagName === 'VIDEO' ? media.poster : media.currentSrc || media.src);
-      const asset = xMedia.posterAsset(poster);
-      if (!asset) continue;
-      const article = media.closest('article');
-      if (!article) continue;
-      let scope = media.parentElement;
-      while (scope && scope !== article && !scope.querySelector('[data-testid="User-Name"]')) scope = scope.parentElement;
-      scope ||= article;
-      const clean = (value, limit) => String(value || '').replace(/\s+/g,' ').trim().slice(0,limit);
-      const header = scope.querySelector('[data-testid="User-Name"]');
-      const author = clean(header?.textContent?.split('·')[0],120).replace(/([^\s])@/,'$1 @');
-      const title = clean(scope.querySelector('[data-testid="tweetText"]')?.textContent,250);
-      const links = [...scope.querySelectorAll('a[href*="/status/"]')];
-      const ownLink = links.find(a => a.querySelector('time')) || links.find(a => xMedia.postUrl(a.href));
-      const containingLink = article.querySelector('a[href*="/status/"]');
-      const postUrl = xMedia.postUrl(ownLink?.href || containingLink?.href);
+      const source = media.tagName==='VIDEO' ? media.currentSrc || media.src : '';
+      const direct=xMedia.asset(source);
+      const thumb=xMedia.posterAsset(poster);
+      const asset=direct || thumb;
+      const context=asset && xMedia.context(media);
+      if (!context) continue;
+      const {title,author,postUrl}=context;
       const rect = media.getBoundingClientRect();
       const style = getComputedStyle(media);
       const inViewport = rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.right > 0
         && rect.top < innerHeight && rect.left < innerWidth && style.display !== 'none' && style.visibility !== 'hidden';
       const previous = contexts.get(asset.key) || {};
-      contexts.set(asset.key,{...previous,poster,...(title ? {title} : {}),...(author ? {author} : {}),
-        ...(postUrl ? {postUrl} : {}),...(media.tagName === 'VIDEO' ? videoMetadata(media) : {}),
+      if (previous.title && !title && previous.postUrl!==postUrl) continue;
+      contexts.set(asset.key,{title,author,postUrl,source:direct ? source : undefined,
+        poster:thumb?.key===asset.key ? poster : undefined,
+        duration:media.tagName==='VIDEO' ? videoMetadata(media).duration : undefined,
         inViewport:inViewport || Boolean(previous.inViewport)});
     }
     return [...contexts.values()].slice(0,100);
@@ -88,7 +86,7 @@
     const contextsChanged = contexts !== undefined && JSON.stringify(contexts) !== lastContexts;
     if (contextsChanged) lastContexts = JSON.stringify(contexts);
     if (!fresh.length && !drm && !metadataChanged && !contextsChanged) return;
-    chrome.runtime.sendMessage({type: 'FOUND', items: fresh.slice(0, 100), title: document.title, drm,
+    chrome.runtime.sendMessage({type: 'FOUND', items: fresh.slice(0, 100), title: pageMedia.cleanTitle(document.title), drm,
       documentUrl:location.href,...(metadata !== undefined ? {metadata} : {}),
       ...(contexts !== undefined ? {mediaContexts:contexts} : {})}).catch(() => {});
   }
@@ -100,7 +98,7 @@
       for (const video of root.querySelectorAll('video')) {
         videos.push(video);
         for (const source of [{url:video.currentSrc},{url:video.src},...Array.from(video.querySelectorAll('source'), s => ({url:s.src,mime:s.type}))]) {
-          if (source.url) items.push({...source, fromVideo: true, height: video.videoHeight, source: '播放器', ...videoMetadata(video)});
+          if (source.url) items.push({...source, fromVideo: true, height: video.videoHeight, source: 'player', ...videoMetadata(video), title:xMedia.isPage(location.href) ? '' : pageMedia.mediaTitle(video)});
         }
       }
       for (const frame of root.querySelectorAll('iframe[src]')) {
@@ -112,7 +110,7 @@
       }
       for (const source of root.querySelectorAll('a[href],meta[property="og:video"],meta[property="og:video:url"],meta[property="og:video:secure_url"]')) {
         const url = source.href || source.content;
-        if (url && mediaPattern.test(url)) items.push({url, source: '网页链接'});
+        if (url && mediaPattern.test(url)) items.push({url, source: 'link', title:!xMedia.isPage(location.href) && pageMedia.cleanTitle(source.title || source.textContent)});
       }
       for (const el of root.querySelectorAll('*')) if (el.shadowRoot) roots.push(el.shadowRoot);
     }
@@ -132,10 +130,11 @@
       const declared=pageMedia.asset(document.querySelector('meta[property="og:url"]')?.content || document.querySelector('link[rel="canonical"]')?.href);
       const exact=declared?.key===page.key;
       if(declared && declared.id!==page.id)for(const key of Object.keys(metadata))delete metadata[key];
-      const title=exact&&document.querySelector('meta[property="og:title"]')?.content || document.querySelector('h1')?.textContent || document.title;
+      const title=pageMedia.watchTitle(page, document, staleTitle);
+      if (title) currentTitle=title;
       const poster=page.provider==='youtube'?`https://i.ytimg.com/vi/${page.id}/hqdefault.jpg`:
         exact?posterUrl(document.querySelector('meta[property="og:image"]')?.content):metadata.poster;
-      items.push({url:page.url,kind:'page',source:'视频网页',title:String(title).trim().slice(0,250),...metadata,...(poster?{poster}:{})});
+      items.unshift({url:page.url,kind:'page',source:'视频网页',title:String(title).trim().slice(0,250),...metadata,...(poster?{poster}:{})});
     }
     emit(items, false, metadata, isX ? xContexts(videos) : undefined);
   }
@@ -148,8 +147,9 @@
     if (timer) return;
     timer = setTimeout(() => { timer = null; scan(); resources(); }, 450);
   }
-  new MutationObserver(schedule).observe(document, {subtree:true, childList:true, attributes:true, attributeFilter:['src', 'poster', 'content']});
+  new MutationObserver(schedule).observe(document, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['src', 'poster', 'content','title','video-id','is-active','aria-label']});
   for (const event of ['loadedmetadata', 'durationchange', 'play']) document.addEventListener(event, schedule, true);
+  for (const event of ['yt-navigate-finish','yt-page-data-updated','yt-player-updated']) document.addEventListener(event,schedule,true);
   document.addEventListener('scroll', schedule, {passive:true,capture:true});
   document.addEventListener('encrypted', () => emit([], true), true);
   try { new PerformanceObserver(list => {

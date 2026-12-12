@@ -1,0 +1,197 @@
+{
+  "language": {
+    "message": "語言"
+  },
+  "auto": {
+    "message": "跟隨瀏覽器"
+  },
+  "tagline": {
+    "message": "影片下載助手"
+  },
+  "connecting": {
+    "message": "連線中…"
+  },
+  "connected": {
+    "message": "本機助手已連線"
+  },
+  "missing": {
+    "message": "本機助手未連線"
+  },
+  "install": {
+    "message": "安裝"
+  },
+  "reconnect": {
+    "message": "重新連線"
+  },
+  "videos": {
+    "message": "本頁影片"
+  },
+  "scan": {
+    "message": "重新偵測"
+  },
+  "history": {
+    "message": "下載記錄"
+  },
+  "continues": {
+    "message": "關閉彈出視窗後仍會繼續下載"
+  },
+  "settings": {
+    "message": "下載設定"
+  },
+  "login": {
+    "message": "使用目前網站的登入狀態"
+  },
+  "privacy": {
+    "message": "經你同意後，僅將相符的 Cookie 傳給本機助手。"
+  },
+  "local": {
+    "message": "檔案儲存在本機"
+  },
+  "manual": {
+    "message": "找不到影片？"
+  },
+  "folder": {
+    "message": "開啟下載資料夾"
+  },
+  "clear": {
+    "message": "清除本頁偵測結果"
+  },
+  "help": {
+    "message": "使用指南"
+  },
+  "video": {
+    "message": "影片"
+  },
+  "download": {
+    "message": "下載"
+  },
+  "starting": {
+    "message": "準備中"
+  },
+  "queued": {
+    "message": "排隊中"
+  },
+  "downloading": {
+    "message": "下載中"
+  },
+  "done": {
+    "message": "已儲存"
+  },
+  "cancelled": {
+    "message": "已取消"
+  },
+  "failed": {
+    "message": "下載失敗"
+  },
+  "rename": {
+    "message": "變更檔名"
+  },
+  "hide": {
+    "message": "隱藏影片"
+  },
+  "best": {
+    "message": "最佳畫質"
+  },
+  "quality": {
+    "message": "最高畫質"
+  },
+  "visible": {
+    "message": "目前可見"
+  },
+  "post": {
+    "message": "查看貼文"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "reveal": {
+    "message": "在資料夾中顯示"
+  },
+  "remove": {
+    "message": "移除記錄並保留檔案"
+  },
+  "emptyHistory": {
+    "message": "尚無下載記錄。"
+  },
+  "waiting": {
+    "message": "等待影片出現"
+  },
+  "tip": {
+    "message": "播放影片幾秒鐘，再按「重新偵測」。"
+  },
+  "intro": {
+    "message": "偵測網頁影片，合併影音並儲存為本機 MP4 檔。"
+  },
+  "setup": {
+    "message": "Windows 請執行安裝程式。Mac 請解壓縮後按兩下 Install StreamCatch.command。安裝時需要網路連線。"
+  },
+  "load": {
+    "message": "在 Chrome 開啟 chrome://extensions，啟用「開發人員模式」，按「載入未封裝項目」，選取安裝程式標示的 extension 資料夾。"
+  },
+  "play": {
+    "message": "播放影片並開啟 StreamCatch，視需要變更檔名、選擇最高畫質並按「下載」。請保持瀏覽器開啟。"
+  },
+  "switchLang": {
+    "message": "按彈出視窗上方的地球圖示選擇語言，設定會儲存在本機。"
+  },
+  "drm": {
+    "message": "不支援受 DRM 保護的影片。請只儲存你有權下載的內容。"
+  },
+  "retry": {
+    "message": "重新整理原網頁，播放影片後重新偵測。"
+  },
+  "checking": {
+    "message": "正在檢查影音"
+  },
+  "convert": {
+    "message": "正在轉換為 MP4"
+  },
+  "denied": {
+    "message": "請確認原網站的存取權，必要時授權使用登入狀態。"
+  },
+  "restart": {
+    "message": "下載中斷，請重新下載。"
+  },
+  "full": {
+    "message": "佇列已滿，請稍候。"
+  },
+  "browser": {
+    "message": "瀏覽器下載"
+  },
+  "copy": {
+    "message": "複製連結"
+  },
+  "source": {
+    "message": "影片來源"
+  },
+  "duration": {
+    "message": "長度"
+  },
+  "format": {
+    "message": "格式"
+  },
+  "filename": {
+    "message": "檔名"
+  },
+  "original": {
+    "message": "原始畫質"
+  },
+  "save": {
+    "message": "另存新檔…"
+  },
+  "paste": {
+    "message": "貼上影片或網頁連結"
+  },
+  "open": {
+    "message": "開啟原網頁"
+  },
+  "analyze": {
+    "message": "解析連結"
+  },
+  "keep": {
+    "message": "使用瀏覽器下載時請保持此頁開啟。"
+  },
+  "appName": {
+    "message": "StreamCatch · 影片下載助手"
+  }
+}

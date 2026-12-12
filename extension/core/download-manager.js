@@ -14,7 +14,7 @@ const cleanText = (value, limit = 1000) => String(value || '')
   .replace(/\b(?:cookie|authorization|signature|token|policy|ks)\s*[:=]\s*[^\s,;]+/gi, '[已隐藏]')
   .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').slice(0,limit);
 const validFiles = files => (Array.isArray(files) ? files : [])
-  .filter(path => typeof path === 'string' && path.length < 4096 && /^\/.+\/Downloads\/StreamCatch\/.+/.test(path) && !/[\r\n\u0000]/.test(path)).slice(0,20);
+  .filter(path => typeof path === 'string' && path.length < 4096 &&  /^(?:\/|[a-z]:\/).+\/Downloads\/StreamCatch\/[^/]+\.mp4$/i.test(path.replaceAll('\\','/')) && !path.split(/[\\/]/).includes('..') && !/[\r\n\u0000]/.test(path)).slice(0,20);
 
 // The identity of a generic video is its full URL. Store only its hash in local
 // history; signed media URLs and cookies belong in short-lived session storage.
@@ -37,7 +37,7 @@ export function publicPageUrl(value) {
 // This module has no global side effects: popup code may import identity helpers.
 // Only the service worker constructs a manager and owns its native ports.
 export function createDownloadManager(api, {statusTimeout = 10000, cancelTimeout = 10000, progressInterval = 500, now = Date.now} = {}) {
-  let state = {helper:{ready:false,status:'checking',message:'正在连接 Mac 助手…'},jobs:[]};
+  let state = {helper:{ready:false,status:'checking',message:'正在连接 本地助手…'},jobs:[]};
   let active = null, statusCheck = null, progressTimer = null, lastProgressWrite = 0;
   let writes = Promise.resolve(), operations = Promise.resolve();
   const persist = () => {
@@ -90,14 +90,14 @@ export function createDownloadManager(api, {statusTimeout = 10000, cancelTimeout
         try { port?.disconnect(); } catch {}
         error ? reject(new Error(cleanText(error))) : resolve(result);
       };
-      const timer = setTimeout(() => finish('Mac 助手没有响应，请重新运行安装脚本。'),statusTimeout);
+      const timer = setTimeout(() => finish('本地助手没有响应，请重新运行安装脚本。'),statusTimeout);
       try {
         port = api.runtime.connectNative(HOST);
         port.onMessage.addListener(message => {
-          if (message.type === 'error' || message.type === 'commandError') finish(message.error || 'Mac 助手执行失败。');
+          if (message.type === 'error' || message.type === 'commandError') finish(message.error || '本地助手执行失败。');
           else if (message.type === 'status' || message.type === 'revealed' || message.type === 'opened') finish(null,message);
         });
-        port.onDisconnect.addListener(() => { const error = api.runtime.lastError; finish(error?.message || 'Mac 助手连接中断。'); });
+        port.onDisconnect.addListener(() => { const error = api.runtime.lastError; finish(error?.message || '本地助手连接中断。'); });
         port.postMessage(command);
       } catch (error) { finish(error.message); }
     });
@@ -106,14 +106,14 @@ export function createDownloadManager(api, {statusTimeout = 10000, cancelTimeout
   async function checkStatus() {
     if (active?.started) return;
     if (statusCheck) return statusCheck;
-    state.helper = {ready:false,status:'checking',message:'正在连接 Mac 助手…'};
+    state.helper = {ready:false,status:'checking',message:'正在连接 本地助手…'};
     await persist();
     statusCheck = (async () => {
       try {
         const result = await shortCommand({cmd:'status'});
         const connected = Boolean(result.ytdlp && result.ffmpeg);
-        helper(connected,connected ? 'Mac 助手已连接' : 'Mac 助手缺少 yt-dlp 或 FFmpeg，请重新运行安装脚本。');
-      } catch { helper(false,'未连接 Mac 助手，请运行安装脚本后重试。'); }
+        helper(connected,connected ? '本地助手已连接' : '本地助手缺少 yt-dlp 或 FFmpeg，请重新运行安装脚本。');
+      } catch { helper(false,'未连接 本地助手，请运行安装脚本后重试。'); }
       await persist();
     })();
     try { await statusCheck; } finally { statusCheck = null; }
@@ -148,7 +148,7 @@ export function createDownloadManager(api, {statusTimeout = 10000, cancelTimeout
     const context=states.flatMap(state=>state.items || []).find(item=>item.url===source)?.requestContext || {};
     const headers=requestContext([{name:'Referer',value:context.referer},{name:'Origin',value:context.origin},
       {name:'User-Agent',value:context.userAgent || globalThis.navigator?.userAgent}]);
-    return {cmd:'download',url:source,pageUrl:payload.pageUrl,title:payload.title,maxHeight:payload.maxHeight,cookies,requestHeaders:headers,
+    return {cmd:'download',url:source,pageUrl:payload.pageUrl,title:payload.automaticTitle ? '' : payload.title,maxHeight:payload.maxHeight,cookies,requestHeaders:headers,
       ...(dashManifest !== undefined ? {dashManifest} : {})};
   }
 
@@ -160,7 +160,13 @@ export function createDownloadManager(api, {statusTimeout = 10000, cancelTimeout
     job.files = status === 'done' ? validFiles(message.files) : [];
     job.error = status === 'error' ? cleanText(message.error || '下载未完成，请重新检测原网页后重试。') : '';
     job.progress = status === 'done' ? '下载完成 · 已保存到 下载 / StreamCatch' : status === 'cancelled' ? '已停止下载' : job.error;
-    if (status === 'done') job.percent = 100;
+    if (status === 'done') {
+      job.percent = 100;
+      if (run.automaticTitle && job.files[0]) {
+        const actual=job.files[0].split(/[\\/]/).pop().replace(/(?: \[[a-f0-9]{10}\])?(?: \(\d+\))?\.mp4$/i,'');
+        job.title=cleanText(actual,250) || job.title;
+      }
+    }
     // Disconnect after a terminal message. A new job always gets a fresh host
     // process, so the host's previous worker cleanup cannot race the next job.
     try { run.port?.disconnect(); } catch {}
@@ -175,30 +181,31 @@ export function createDownloadManager(api, {statusTimeout = 10000, cancelTimeout
     const job = [...state.jobs].reverse().find(item => item.status === 'queued');
     if (!job) return;
     const run = {job,port:null,finished:false,cancelled:false,started:false};
-    active = run; job.status = 'starting'; job.progress = '正在连接 Mac 助手…'; job.updated = now();
+    active = run; job.status = 'starting'; job.progress = '正在连接 本地助手…'; job.updated = now();
     await persist();
     try {
       const payload = (await api.storage.session.get(PAYLOAD_PREFIX + job.id))[PAYLOAD_PREFIX + job.id];
       if (!payload) throw new Error('临时视频来源已失效，请在原网页重新检测。');
+      run.automaticTitle=payload.automaticTitle;
       const request = await sourcePayload(payload);
       if (run.finished) return;
       if (run.cancelled) return finish(run,'cancelled');
       const port = api.runtime.connectNative(HOST); run.port = port;
-      run.timer = setTimeout(() => finish(run,'error',{error:'Mac 助手没有响应，请重新运行安装脚本。'}),statusTimeout);
+      run.timer = setTimeout(() => finish(run,'error',{error:'本地助手没有响应，请重新运行安装脚本。'}),statusTimeout);
       port.onDisconnect.addListener(() => {
         const error = api.runtime.lastError;
         if (run.finished) return;
-        helper(false,'Mac 助手连接已中断');
-        finish(run,run.cancelled ? 'cancelled' : 'error',{error:error?.message || 'Mac 助手连接中断，未确认下载完成。'}).catch(() => {});
+        helper(false,'本地助手连接已中断');
+        finish(run,run.cancelled ? 'cancelled' : 'error',{error:error?.message || '本地助手连接中断，未确认下载完成。'}).catch(() => {});
       });
       port.onMessage.addListener(message => {
         if (run.finished) return;
         if (message.type === 'status' && !run.started) {
           clearTimeout(run.timer);
           const connected = Boolean(message.ytdlp && message.ffmpeg);
-          helper(connected,connected ? 'Mac 助手已连接' : 'Mac 助手缺少 yt-dlp 或 FFmpeg，请重新运行安装脚本。');
+          helper(connected,connected ? '本地助手已连接' : '本地助手缺少 yt-dlp 或 FFmpeg，请重新运行安装脚本。');
           if (!connected) return void finish(run,'error',{error:state.helper.message}).catch(() => {});
-          if(request.dashManifest !== undefined && !message.browserManifest) return void finish(run,'error',{error:'请更新 Mac 助手：当前 Canvas 视频需要浏览器清单支持。'}).catch(()=>{});
+          if(request.dashManifest !== undefined && !message.browserManifest) return void finish(run,'error',{error:'请更新 本地助手：当前 Canvas 视频需要浏览器清单支持。'}).catch(()=>{});
           if (run.cancelled) return void finish(run,'cancelled').catch(() => {});
           run.started = true; job.status = 'downloading'; job.progress = '开始解析与下载…'; job.updated = now();
           persist().catch(() => {});
@@ -232,7 +239,7 @@ export function createDownloadManager(api, {statusTimeout = 10000, cancelTimeout
     if (state.jobs.filter(job => ACTIVE.has(job.status)).length >= 20) throw new Error('下载队列已满，请等待当前下载完成。');
     const id = crypto.randomUUID();
     const title = cleanText(raw.title || 'video',250);
-    const payload = {url,pageUrl,title,maxHeight,tabId:raw.tabId,groupKey:raw.groupKey || selected?.groupKey || url,
+    const payload = {url,pageUrl,title,automaticTitle:raw.automaticTitle===true,maxHeight,tabId:raw.tabId,groupKey:raw.groupKey || selected?.groupKey || url,
       kind:['hls','dash','file','page'].includes(raw.kind) ? raw.kind : classify(url) || 'page',useCookies:raw.useCookies === true,
       ...(canvas ? {canvasSource:canvas.infoUrl} : {}),
       sources:(Array.isArray(raw.sources) ? raw.sources : []).slice(0,100).filter(item => httpUrl(item?.url)).map(item => ({url:item.url,kind:item.kind,time:Number(item.time) || 0}))};

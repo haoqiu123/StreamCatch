@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StreamCatch</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.65 system-ui,sans-serif;margin:0;background:#16181c;color:#edeef3}
+main{max-width:720px;margin:auto;padding:8vh 24px}header,.field{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between}strong{font-size:22px;letter-spacing:-.8px}h1{font-size:clamp(23px,4vw,34px);margin-block:42px 8px}
+p{color:#c2c8d1}section{margin:26px 0;padding:22px;background:#22252b;border:1px solid #3c424b;border-radius:18px}
+select,button,input{font:inherit;background:#14161a;border:1px solid #464d5a;color:inherit;padding:9px 11px;border-radius:9px}
+input{flex:1;width:100%;min-width:0;font:14px/1.6 ui-monospace,monospace}label{display:block;font-size:13px;color:#adb7c7;margin:12px 0 6px}
+button{background:#44c8ee;color:#07252f;font-size:14px;font-weight:bold;border:0;cursor:pointer}.ready{color:#71d9b0;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<header><strong>StreamCatch</strong><select id="lang" aria-label="Language"></select></header>
+<h1 id="title"></h1>
+<div class="ready" id="status"></div>
+<section>
+<p id="load"></p>
+<label for="chrome">Chrome</label>
+<div class="field"><input id="chrome" readonly dir="ltr" value="chrome://extensions"><button type="button"></button></div>
+<label for="folder">StreamCatch / extension</label>
+<div class="field"><input id="folder" readonly dir="ltr" value="__EXTENSION_PATH__"><button type="button"></button></div>
+</section>
+<p id="play"></p><p id="switchLang"></p>
+</main>
+<script>
+const translations=__TRANSLATIONS__;
+const get=id=>document.getElementById(id);
+const select=get('lang');
+for(const [id,data] of Object.entries(translations)) select.add(new Option(data.name,id));
+const preferred=navigator.language.toLowerCase();
+const language=preferred.startsWith('zh')?(/hant|tw|mo|hk/.test(preferred)?'zh_TW':'zh_CN'):preferred.startsWith('pt')?'pt_BR':preferred.split('-')[0];
+select.value=Object.hasOwn(translations,language)?language:'en';
+function render(){
+ const text=translations[select.value];
+ document.documentElement.lang=select.value.replace('_','-');
+ document.documentElement.dir=select.value==='ar'?'rtl':'ltr';
+ get('title').textContent=text.install+' · Chrome';
+ get('status').textContent='✓ '+text.tagline+' · yt-dlp + FFmpeg';
+ for(const key of ['load','play','switchLang']) get(key).textContent=text[key];
+ document.querySelectorAll('button').forEach(button=>{
+   const input=button.previousElementSibling;
+   button.textContent=text.copy;
+   button.onclick=async()=>{
+     input.select();
+     try{await navigator.clipboard.writeText(input.value)}catch{if(!document.execCommand('copy'))return}
+     button.textContent='✓';
+     setTimeout(()=>{button.textContent=translations[select.value].copy},1300);
+   };
+ });
+}
+select.onchange=render;render();
+</script>
+</body></html>

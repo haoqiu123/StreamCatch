@@ -1,0 +1,197 @@
+{
+  "language": {
+    "message": "Język"
+  },
+  "auto": {
+    "message": "Język przeglądarki"
+  },
+  "tagline": {
+    "message": "Pobieranie filmów"
+  },
+  "connecting": {
+    "message": "Łączenie…"
+  },
+  "connected": {
+    "message": "Pomocnik połączony"
+  },
+  "missing": {
+    "message": "Brak połączenia"
+  },
+  "install": {
+    "message": "Zainstaluj"
+  },
+  "reconnect": {
+    "message": "Połącz ponownie"
+  },
+  "videos": {
+    "message": "Filmy na tej stronie"
+  },
+  "scan": {
+    "message": "Skanuj ponownie"
+  },
+  "history": {
+    "message": "Historia pobierania"
+  },
+  "continues": {
+    "message": "Pobieranie trwa po zamknięciu okna"
+  },
+  "settings": {
+    "message": "Ustawienia pobierania"
+  },
+  "login": {
+    "message": "Użyj sesji logowania tej witryny"
+  },
+  "privacy": {
+    "message": "Za Twoją zgodą tylko lokalny pomocnik otrzyma pasujące pliki cookie."
+  },
+  "local": {
+    "message": "Zapis lokalny"
+  },
+  "manual": {
+    "message": "Brak filmu?"
+  },
+  "folder": {
+    "message": "Otwórz folder pobierania"
+  },
+  "clear": {
+    "message": "Wyczyść wyniki"
+  },
+  "help": {
+    "message": "Pomoc"
+  },
+  "video": {
+    "message": "Film"
+  },
+  "download": {
+    "message": "Pobierz"
+  },
+  "starting": {
+    "message": "Uruchamianie"
+  },
+  "queued": {
+    "message": "W kolejce"
+  },
+  "downloading": {
+    "message": "Pobieranie"
+  },
+  "done": {
+    "message": "Zapisano"
+  },
+  "cancelled": {
+    "message": "Anulowano"
+  },
+  "failed": {
+    "message": "Błąd pobierania"
+  },
+  "rename": {
+    "message": "Zmień nazwę pliku"
+  },
+  "hide": {
+    "message": "Ukryj film"
+  },
+  "best": {
+    "message": "Najlepsza"
+  },
+  "quality": {
+    "message": "Maksymalna jakość"
+  },
+  "visible": {
+    "message": "Widoczny"
+  },
+  "post": {
+    "message": "Zobacz wpis"
+  },
+  "cancel": {
+    "message": "Anuluj"
+  },
+  "reveal": {
+    "message": "Pokaż w folderze"
+  },
+  "remove": {
+    "message": "Usuń wpis i zachowaj plik"
+  },
+  "emptyHistory": {
+    "message": "Brak pobranych plików."
+  },
+  "waiting": {
+    "message": "Oczekiwanie na film"
+  },
+  "tip": {
+    "message": "Odtwórz film przez kilka sekund i ponownie przeskanuj stronę."
+  },
+  "intro": {
+    "message": "Znajdź filmy na stronie i zapisz je lokalnie w formacie MP4."
+  },
+  "setup": {
+    "message": "Uruchom instalator Windows lub rozpakuj pakiet dla Maca i kliknij dwukrotnie Install StreamCatch.command. Wymagany jest internet."
+  },
+  "load": {
+    "message": "Otwórz chrome://extensions, włącz tryb dewelopera, kliknij „Załaduj rozpakowane” i wybierz zaznaczony folder extension."
+  },
+  "play": {
+    "message": "Odtwórz film, otwórz StreamCatch, wybierz nazwę i jakość, po czym kliknij Pobierz. Nie zamykaj przeglądarki."
+  },
+  "switchLang": {
+    "message": "Wybierz język za pomocą ikony globu u góry okna. Wybór zostanie zapisany na urządzeniu."
+  },
+  "drm": {
+    "message": "Filmy z DRM nie są obsługiwane. Pobieraj tylko dozwolone materiały."
+  },
+  "retry": {
+    "message": "Odśwież stronę, odtwórz film i ponów skanowanie."
+  },
+  "checking": {
+    "message": "Sprawdzanie filmu"
+  },
+  "convert": {
+    "message": "Konwersja do MP4"
+  },
+  "denied": {
+    "message": "Sprawdź dostęp do strony i w razie potrzeby zezwól na użycie sesji."
+  },
+  "restart": {
+    "message": "Pobieranie przerwane. Rozpocznij ponownie."
+  },
+  "full": {
+    "message": "Kolejka pełna. Poczekaj na zakończenie pobierania."
+  },
+  "browser": {
+    "message": "Pobieranie w przeglądarce"
+  },
+  "copy": {
+    "message": "Kopiuj łącze"
+  },
+  "source": {
+    "message": "Źródło"
+  },
+  "duration": {
+    "message": "Czas trwania"
+  },
+  "format": {
+    "message": "Format"
+  },
+  "filename": {
+    "message": "Nazwa pliku"
+  },
+  "original": {
+    "message": "Oryginał"
+  },
+  "save": {
+    "message": "Zapisz jako…"
+  },
+  "paste": {
+    "message": "Wklej adres filmu lub strony"
+  },
+  "open": {
+    "message": "Otwórz stronę"
+  },
+  "analyze": {
+    "message": "Analizuj"
+  },
+  "keep": {
+    "message": "Nie zamykaj tej strony podczas pobierania w przeglądarce."
+  },
+  "appName": {
+    "message": "StreamCatch · Pobieranie filmów"
+  }
+}

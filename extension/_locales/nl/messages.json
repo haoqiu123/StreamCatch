@@ -1,0 +1,197 @@
+{
+  "language": {
+    "message": "Taal"
+  },
+  "auto": {
+    "message": "Browsertaal"
+  },
+  "tagline": {
+    "message": "Video’s downloaden"
+  },
+  "connecting": {
+    "message": "Verbinden…"
+  },
+  "connected": {
+    "message": "Helper verbonden"
+  },
+  "missing": {
+    "message": "Helper offline"
+  },
+  "install": {
+    "message": "Installeren"
+  },
+  "reconnect": {
+    "message": "Opnieuw verbinden"
+  },
+  "videos": {
+    "message": "Video’s op deze pagina"
+  },
+  "scan": {
+    "message": "Opnieuw zoeken"
+  },
+  "history": {
+    "message": "Downloads"
+  },
+  "continues": {
+    "message": "Downloads gaan door als je dit venster sluit"
+  },
+  "settings": {
+    "message": "Downloadinstellingen"
+  },
+  "login": {
+    "message": "Inlogsessie van deze site gebruiken"
+  },
+  "privacy": {
+    "message": "Met jouw toestemming krijgt alleen de lokale helper de bijbehorende cookies."
+  },
+  "local": {
+    "message": "Lokaal opgeslagen"
+  },
+  "manual": {
+    "message": "Geen video gevonden?"
+  },
+  "folder": {
+    "message": "Downloadmap openen"
+  },
+  "clear": {
+    "message": "Resultaten wissen"
+  },
+  "help": {
+    "message": "Hulp"
+  },
+  "video": {
+    "message": "Video"
+  },
+  "download": {
+    "message": "Downloaden"
+  },
+  "starting": {
+    "message": "Starten"
+  },
+  "queued": {
+    "message": "In wachtrij"
+  },
+  "downloading": {
+    "message": "Bezig met downloaden"
+  },
+  "done": {
+    "message": "Opgeslagen"
+  },
+  "cancelled": {
+    "message": "Geannuleerd"
+  },
+  "failed": {
+    "message": "Download mislukt"
+  },
+  "rename": {
+    "message": "Bestandsnaam wijzigen"
+  },
+  "hide": {
+    "message": "Video verbergen"
+  },
+  "best": {
+    "message": "Beste kwaliteit"
+  },
+  "quality": {
+    "message": "Maximale kwaliteit"
+  },
+  "visible": {
+    "message": "In beeld"
+  },
+  "post": {
+    "message": "Bericht bekijken"
+  },
+  "cancel": {
+    "message": "Annuleren"
+  },
+  "reveal": {
+    "message": "Weergeven in map"
+  },
+  "remove": {
+    "message": "Vermelding verwijderen en bestand behouden"
+  },
+  "emptyHistory": {
+    "message": "Nog geen downloads."
+  },
+  "waiting": {
+    "message": "Wachten op video"
+  },
+  "tip": {
+    "message": "Speel de video even af en zoek opnieuw."
+  },
+  "intro": {
+    "message": "Vind video’s op webpagina’s en sla ze lokaal op als MP4."
+  },
+  "setup": {
+    "message": "Start het Windows-installatieprogramma of pak het Mac-archief uit en dubbelklik op Install StreamCatch.command. Internet is vereist."
+  },
+  "load": {
+    "message": "Open chrome://extensions, schakel de ontwikkelaarsmodus in, klik op ‘Uitgepakte extensie laden’ en kies de gemarkeerde map extension."
+  },
+  "play": {
+    "message": "Speel de video af, open StreamCatch, kies naam en kwaliteit en klik op Downloaden. Houd de browser open."
+  },
+  "switchLang": {
+    "message": "Kies je taal via de wereldbol bovenaan. De keuze wordt op dit apparaat bewaard."
+  },
+  "drm": {
+    "message": "Video’s met DRM worden niet ondersteund. Download alleen video’s waarvoor je toestemming hebt."
+  },
+  "retry": {
+    "message": "Vernieuw de pagina, speel de video af en zoek opnieuw."
+  },
+  "checking": {
+    "message": "Video controleren"
+  },
+  "convert": {
+    "message": "Omzetten naar MP4"
+  },
+  "denied": {
+    "message": "Controleer je toegang tot de site en geef zo nodig toestemming voor de sessie."
+  },
+  "restart": {
+    "message": "Download onderbroken. Start opnieuw."
+  },
+  "full": {
+    "message": "Wachtrij vol. Wacht tot een download klaar is."
+  },
+  "browser": {
+    "message": "Browserdownload"
+  },
+  "copy": {
+    "message": "Link kopiëren"
+  },
+  "source": {
+    "message": "Bron"
+  },
+  "duration": {
+    "message": "Duur"
+  },
+  "format": {
+    "message": "Indeling"
+  },
+  "filename": {
+    "message": "Bestandsnaam"
+  },
+  "original": {
+    "message": "Origineel"
+  },
+  "save": {
+    "message": "Opslaan als…"
+  },
+  "paste": {
+    "message": "Plak de URL van een video of pagina"
+  },
+  "open": {
+    "message": "Pagina openen"
+  },
+  "analyze": {
+    "message": "Analyseren"
+  },
+  "keep": {
+    "message": "Houd deze pagina open tijdens het downloaden via de browser."
+  },
+  "appName": {
+    "message": "StreamCatch · Video’s downloaden"
+  }
+}

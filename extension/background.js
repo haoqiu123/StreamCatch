@@ -50,15 +50,19 @@ async function collect(tabId, raw, page = {}) {
       state.assetMetadata ||= {};
       for (const value of Object.values(state.assetMetadata)) value.inViewport = false;
       for (const context of page.mediaContexts.slice(0,100)) {
-        const asset = xMedia.posterAsset(context.poster);
+        const asset = xMedia.asset(context.source) || xMedia.posterAsset(context.poster);
         if (!asset) continue;
         const details = mediaMetadata(context);
+        if (xMedia.posterAsset(details.poster)?.key!==asset.key) delete details.poster;
         for (const [key,limit] of [['title',250],['author',120]]) {
           if (typeof context[key] === 'string' && context[key].trim()) details[key] = context[key].trim().slice(0,limit);
         }
         const postUrl = xMedia.postUrl(context.postUrl);
         if (postUrl) details.postUrl = postUrl;
-        state.assetMetadata[asset.key] = {...state.assetMetadata[asset.key],...details,
+        const previous=state.assetMetadata[asset.key];
+        const samePost=previous && previous.postUrl===postUrl && previous.author===details.author;
+        if (previous?.title && !details.title && !samePost) continue;
+        state.assetMetadata[asset.key] = {...(samePost ? previous : {}),...details,
           inViewport:Boolean(context.inViewport),seen:Date.now()};
       }
       const entries = Object.entries(state.assetMetadata).sort((a,b)=>b[1].seen-a[1].seen).slice(0,100);
@@ -80,6 +84,7 @@ async function collect(tabId, raw, page = {}) {
       if (!url || url.length > 16000 || !kind) continue;
       const x = xMedia.asset(url);
       if (x?.audio || x?.segment) continue;
+      const title = x || xMedia.isPage(page.url) ? '' : pageMedia.cleanTitle(candidate.title);
       const old = state.items.find(item => item.url === url);
       if (old) {
         old.time = Date.now();
@@ -88,12 +93,12 @@ async function collect(tabId, raw, page = {}) {
         if (candidate.height > 0) old.height = candidate.height;
         Object.assign(old,mediaMetadata(candidate));
         if(candidate.requestContext)old.requestContext=candidate.requestContext;
-        if(kind==='page'&&candidate.title)old.title=String(candidate.title).slice(0,250);
+        if(title)old.title=title;
         if (canvas) old.canvasSource = canvas.infoUrl;
         continue;
       }
       if (state.items.length >= 100) state.items.shift();
-      state.items.push({id: crypto.randomUUID(), url, kind, mime: candidate.mime || '', size: Number(candidate.size) || 0, height: Number(candidate.height) || 0, source: candidate.source || '网页', time: Date.now(), ...mediaMetadata(candidate),...(candidate.requestContext?{requestContext:candidate.requestContext}:{}),...(kind==='page'&&candidate.title?{title:String(candidate.title).slice(0,250)}:{}),...(canvas ? {canvasSource:canvas.infoUrl} : {})});
+      state.items.push({id: crypto.randomUUID(), url, kind, mime: candidate.mime || '', size: Number(candidate.size) || 0, height: Number(candidate.height) || 0, source: candidate.source || '网页', time: Date.now(), ...mediaMetadata(candidate),...(candidate.requestContext?{requestContext:candidate.requestContext}:{}),...(title?{title}:{}),...(canvas ? {canvasSource:canvas.infoUrl} : {})});
     }
     return state;
   });
