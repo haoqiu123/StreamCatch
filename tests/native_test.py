@@ -13,7 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def load(name):
     spec=importlib.util.spec_from_file_location(name,ROOT/'native'/f'{name}.py')
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
-host=load('host');installer=load('install')
+host=load('host')
 DASH='''<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" mediaPresentationDuration="PT8S"><Period><AdaptationSet mimeType="video/mp4"><Representation id="v" width="1280" height="720" bandwidth="100000" codecs="avc1.64001f"><BaseURL>https://iad.cdn.nv.instructuremedia.com/test/</BaseURL><SegmentTemplate timescale="1" initialization="init.mp4" media="chunk-$Number$.m4s"><SegmentTimeline><S d="4" r="1"/></SegmentTimeline></SegmentTemplate></Representation></AdaptationSet></Period></MPD>'''
 
 class NativeTests(unittest.TestCase):
@@ -303,18 +303,5 @@ class NativeTests(unittest.TestCase):
     def test_reject_untrusted_protocols_and_credentials(self):
         for value in ['file:///etc/passwd','javascript:alert(1)','https://u:p@example.com/x','https://example.com/\n--exec']:
             with self.assertRaises(ValueError):host.valid_url(value)
-
-    def test_installer_and_uninstaller_in_temporary_home(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            user=Path(tmp);dest=user/'Library/Application Support/StreamCatch'
-            with patch.object(installer,'HOME',user),patch.object(installer,'DEST',dest),patch.object(installer.shutil,'which',return_value='/usr/bin/true'),patch.object(installer.sys,'argv',['install.py']):
-                installer.main()
-                manifest=user/'Library/Application Support/Google/Chrome/NativeMessagingHosts/com.streamcatch.helper.json'
-                content=json.loads(manifest.read_text())
-                self.assertEqual(content['allowed_origins'],[f'chrome-extension://{installer.extension_id()}/'])
-                self.assertTrue(Path(content['path']).is_file())
-                self.assertEqual(Path(content['path']).stat().st_mode&0o777,0o700)
-                with patch.object(installer.sys,'argv',['install.py','--uninstall']):installer.main()
-                self.assertFalse(dest.exists());self.assertFalse(manifest.exists())
 
 if __name__=='__main__':unittest.main()

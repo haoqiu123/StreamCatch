@@ -225,3 +225,18 @@ test('normal request context is bound to the exact live media URL and does not e
  assert(!JSON.stringify(c.writes.filter(w=>w.name==='local')).includes('Site-specific browser UA'));
  port.receive({type:'done',files:[file]});await until(()=>c.state().jobs[0].status==='done');
 });
+
+test('Windows paths survive native completion and automatic titles follow the saved file',async()=>{
+  const c=await setup();
+  await c.send(request({automaticTitle:true}));
+  await until(()=>c.downloadPorts().length===1);
+  const port=c.downloadPorts()[0];
+  assert.equal(port.messages.find(m=>m.cmd==='download').title,'');
+  const path='C:\\Users\\Demo\\Downloads\\StreamCatch\\标题 [0123456789] (2).mp4';
+  port.receive({type:'done',files:[path]});
+  await until(()=>c.state().jobs[0].status==='done');
+  assert.equal(c.state().jobs[0].title,'标题');
+  assert.deepEqual(c.state().jobs[0].files,[path]);
+  assert.ok((await c.send({type:'REVEAL_DOWNLOAD',id:c.state().jobs[0].id})).ok);
+  assert.equal(c.ports.at(-1).messages[0].path,path);
+});

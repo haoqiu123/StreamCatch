@@ -36,7 +36,7 @@
   function cleanTitle(value) {
     const title=String(value || '').replace(/\s+/g,' ').trim()
       .replace(/^\(\d+\)\s*/,'').replace(/\s+[-–—|｜]\s+(?:YouTube(?: Music)?|Bilibili|哔哩哔哩(?:_bilibili)?)$/i,'').trim();
-    return /^(?:YouTube(?: Music| Shorts)?|X|Twitter|Home\s*\/\s*X|Bilibili|哔哩哔哩|video(?: player)?|视频|网页视频|loading[.…]*|https?:\/\/.*)$/i.test(title)
+    return /^(?:YouTube(?: Music| Shorts)?|X|Twitter|Home\s*\/\s*X|Bilibili|哔哩哔哩|video(?: player)?|download|play|下载|播放|视频|网页视频|loading[.…]*|https?:\/\/.*)$/i.test(title)
       ? '' : title.slice(0,250);
   }
   function watchTitle(page, doc, stale='') {

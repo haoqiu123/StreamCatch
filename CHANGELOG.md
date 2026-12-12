@@ -1,5 +1,12 @@
 # 更新记录
 
+## 1.5.0
+
+- Windows x64、Apple 芯片和 Intel Mac 均可自动安装本地助手和依赖，完成后打开扩展目录和本机引导页。
+- 弹窗、使用指南、下载页、安装引导和 GitHub 快速说明支持 20 种语言。新增自动选择、语言切换及阿拉伯语从右到左排版。
+- 改进 YouTube 单页切换、X 引用帖、同页多视频的标题与文件名匹配。手动改名优先。
+- Added per-user Windows and macOS setup, 20 languages, RTL support, and video-specific titles for watch pages, feeds and embedded players.
+
 ## 1.4.2
 
 - 中英文 README、安装指南、隐私说明与安装首页；精简项目简介。

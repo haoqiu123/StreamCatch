@@ -2,7 +2,7 @@
 
 **简体中文** · [English](PRIVACY.en.md)
 
-StreamCatch 没有项目自建的上传、统计或遥测服务。扩展与 Mac 助手在本机通信；下载时会按用户操作访问原视频网站及其媒体服务器。
+StreamCatch 没有项目自建的上传、统计或遥测服务。扩展与 本地助手在本机通信；下载时会按用户操作访问原视频网站及其媒体服务器。
 
 ## 浏览器权限
 
@@ -12,10 +12,14 @@ StreamCatch 没有项目自建的上传、统计或遥测服务。扩展与 Mac 
 | activeTab、scripting | 检测当前页面及播放器信息 |
 | storage | 保存设置、当前会话的检测结果和本机下载记录 |
 | downloads | 浏览器下载及记录管理 |
-| nativeMessaging | 与安装在本机的 Mac 助手通信 |
+| nativeMessaging | 与安装在本机的 本地助手通信 |
 | cookies（可选） | 用户主动授权后，读取当前网页和媒体地址匹配的登录 Cookie |
 
 正常媒体请求上下文只传递对应来源的 Referer、Origin、User-Agent；网络观察不会收集 Cookie、Authorization 或自定义 API 凭据。
+
+## 标题与界面语言
+
+当 YouTube 播放页缺少可用标题时，弹窗会用仅含视频 ID 的标准播放链接向 YouTube oEmbed 获取标题。该请求不携带 Cookie、来源页或播放列表参数。封面由相应图片服务器提供。语言选择保存在本机，翻译随扩展分发。安装器从 GitHub 和 PyPI 下载依赖并校验散列值。
 
 ## 登录状态
 
@@ -29,6 +33,6 @@ StreamCatch 没有项目自建的上传、统计或遥测服务。扩展与 Mac 
 - 下载在独立临时目录处理，音画和完整性检查通过后才发布成品。
 - 最终视频保存在 `~/Downloads/StreamCatch`。
 
-Mac 助手不开放本地 HTTP 服务，不接受任意 shell 命令。安装和更新依赖会访问 Homebrew、PyPI 及其依赖分发服务。
+本地助手不开放本地 HTTP 服务，不接受任意 shell 命令。安装和更新依赖会访问 GitHub、PyPI 及其依赖分发服务。
 
 提交 Issue 前请删除 Cookie、密码、签名 URL、课程或私密内容等个人信息。

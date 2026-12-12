@@ -32,7 +32,7 @@ let tab, state = {items:[]}, downloads = {helper:{},jobs:[]}, cards = [], showHi
 const preferences = new Map(), hiddenGroups = new Set(), pending = new Set();
 const activeStatuses = new Set(['queued','starting','downloading']);
 const fallbackTitles=new Map();
-let groupCount=0;
+let groupCount=0, pendingRender=false;
 function preference(item) {
   const key=item.groupKey;
   const page=globalThis.StreamCatchPage.asset(item.url);
@@ -82,6 +82,7 @@ function rename(card) {
     if (save && input.value.trim()) { pref.title=input.value.trim(); pref.renamed=true; }
     card.title.textContent=pref.title; card.title.title=pref.title;card.title.dir='auto';
     input.remove(); card.titleRow.classList.remove('hidden');
+    if (pendingRender) { pendingRender=false; renderCards().catch(fail); }
   };
   input.addEventListener('keydown',event => { if (event.key==='Enter') finish(true); if (event.key==='Escape') finish(false); });
   input.addEventListener('blur',()=>finish(true)); input.focus(); input.select();
@@ -96,10 +97,12 @@ function updateActions() {
   $('page-download').disabled = !httpUrl(tab?.url);
 }
 async function renderCards() {
+  if ($('cards').querySelector('.rename-field')) { pendingRender=true; return; }
   const version=++renderVersion;
-  const grouped=groupMedia(state.items,state.assetMetadata).filter(item=>!hiddenGroups.has(item.groupKey));
+  const all=groupMedia(state.items,state.assetMetadata);
+  groupCount=all.length;
+  const grouped=all.filter(item=>!hiddenGroups.has(item.groupKey));
   grouped.sort((a,b)=>Number(Boolean(b.inViewport))-Number(Boolean(a.inViewport)));
-  groupCount=groupMedia(state.items,state.assetMetadata).length;
   const identities=await Promise.all(grouped.map(item=>historyGroupKey(item.groupKey)));
   if (version!==renderVersion) return;
   cards=[]; $('cards').replaceChildren(); $('count').textContent=String(grouped.length);
@@ -165,7 +168,12 @@ function renderHistory() {
 async function loadDownloads() { downloads=(await chrome.storage.local.get('downloadState')).downloadState || {helper:{},jobs:[]}; downloads.jobs ||= [];updateHelper();updateActions();renderHistory(); }
 async function loadPage() {
   if (!tab) return;
-  state=(await chrome.storage.session.get(`tab:${tab.id}`))[`tab:${tab.id}`] || {items:[]}; await renderCards();
+  state=(await chrome.storage.session.get('tab:'+tab.id))['tab:'+tab.id] || {items:[]};
+  if (httpUrl(state.pageUrl) && httpUrl(tab.url)!==httpUrl(state.pageUrl)) {
+    tab=await chrome.tabs.get(tab.id);
+    if (httpUrl(tab.url)!==httpUrl(state.pageUrl)) state={items:[]};
+  }
+  await renderCards();
 }
 async function scan(reset = true) {
   if (!httpUrl(tab?.url)) throw new Error(t('open'));

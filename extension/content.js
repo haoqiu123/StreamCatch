@@ -48,7 +48,8 @@
     const elements = [...document.querySelectorAll('article img'), ...videos];
     for (const media of elements) {
       const poster = posterUrl(media.tagName === 'VIDEO' ? media.poster : media.currentSrc || media.src);
-      const source = media.tagName==='VIDEO' ? media.currentSrc || media.src : '';
+      const source = media.tagName==='VIDEO' ? [media.currentSrc,media.src,...Array.from(media.querySelectorAll('source'),s=>s.src)]
+        .find(value=>xMedia.asset(value)) || '' : '';
       const direct=xMedia.asset(source);
       const thumb=xMedia.posterAsset(poster);
       const asset=direct || thumb;
@@ -92,13 +93,17 @@
   }
   function scan() {
     syncPage();
-    const items = [], videos = [], roots = [document];
+    const items = [], videos = [], roots = [document], playerSources = new Set();
+    const isX = xMedia.isPage(location.href);
     for (let i = 0; i < roots.length; i++) {
       const root = roots[i];
       for (const video of root.querySelectorAll('video')) {
         videos.push(video);
+        const title=isX ? '' : pageMedia.mediaTitle(video);
         for (const source of [{url:video.currentSrc},{url:video.src},...Array.from(video.querySelectorAll('source'), s => ({url:s.src,mime:s.type}))]) {
-          if (source.url) items.push({...source, fromVideo: true, height: video.videoHeight, source: 'player', ...videoMetadata(video), title:xMedia.isPage(location.href) ? '' : pageMedia.mediaTitle(video)});
+          if (!source.url) continue;
+          if (title) playerSources.add(source.url);
+          items.push({...source, fromVideo:true, height:video.videoHeight, source:'player', ...videoMetadata(video), title});
         }
       }
       for (const frame of root.querySelectorAll('iframe[src]')) {
@@ -110,7 +115,9 @@
       }
       for (const source of root.querySelectorAll('a[href],meta[property="og:video"],meta[property="og:video:url"],meta[property="og:video:secure_url"]')) {
         const url = source.href || source.content;
-        if (url && mediaPattern.test(url)) items.push({url, source: 'link', title:!xMedia.isPage(location.href) && pageMedia.cleanTitle(source.title || source.textContent)});
+        if (!url || !mediaPattern.test(url) || playerSources.has(url)) continue;
+        const title=isX ? '' : pageMedia.cleanTitle(source.title || source.textContent);
+        items.push({url, source:'link', title});
       }
       for (const el of root.querySelectorAll('*')) if (el.shadowRoot) roots.push(el.shadowRoot);
     }
@@ -119,7 +126,6 @@
     // Players may keep hidden preload/alternate video elements alongside the main one.
     // Feed pages contain independent posts. Never spread one player's poster
     // or the profile's Open Graph image across unrelated X videos.
-    const isX = xMedia?.isPage(location.href);
     const metadata = isX ? {} : mainVideoMetadata(videos);
     if (!isX && !metadata.poster) {
       const poster = posterUrl(document.querySelector('meta[property="og:image"],meta[name="twitter:image"]')?.content);
@@ -147,7 +153,11 @@
     if (timer) return;
     timer = setTimeout(() => { timer = null; scan(); resources(); }, 450);
   }
-  new MutationObserver(schedule).observe(document, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['src', 'poster', 'content','title','video-id','is-active','aria-label']});
+  // Time counters and progress labels can change several times per second.
+  new MutationObserver(records=>{
+    if (records.some(record=>record.type!=='characterData' ||
+      record.target.parentElement?.closest('title,h1,h2,h3,figcaption,[data-testid="tweetText"],[data-testid="User-Name"]'))) schedule();
+  }).observe(document, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['src', 'poster', 'content','title','video-id','is-active']});
   for (const event of ['loadedmetadata', 'durationchange', 'play']) document.addEventListener(event, schedule, true);
   for (const event of ['yt-navigate-finish','yt-page-data-updated','yt-player-updated']) document.addEventListener(event,schedule,true);
   document.addEventListener('scroll', schedule, {passive:true,capture:true});

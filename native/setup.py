@@ -58,7 +58,10 @@ def prepare(engine):
     node = packages / 'nodejs_wheel' / ('node.exe' if WINDOWS else 'bin/node')
     for source, name in ((ffmpeg, 'ffmpeg'), (node, 'node')):
         target = binaries / (name + ('.exe' if WINDOWS else ''))
-        shutil.copyfile(source, target)
+        try:
+            os.link(source, target)
+        except OSError:
+            shutil.copyfile(source, target)
         target.chmod(0o755)
         subprocess.run([target, '-version' if name == 'ffmpeg' else '--version'],
                        stdout=subprocess.DEVNULL, check=True, timeout=30)

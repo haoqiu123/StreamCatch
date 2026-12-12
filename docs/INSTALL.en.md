@@ -1,84 +1,30 @@
-# Install StreamCatch
+# Install and update StreamCatch
 
-[简体中文](INSTALL.md) · **English**
+[简体中文](INSTALL.md) · [20 languages](../README.en.md)
 
-## 1. Download
+| System | Run once | Installed extension folder |
+| --- | --- | --- |
+| [Windows 10/11 x64](https://github.com/haoqiu123/StreamCatch/releases/latest/download/StreamCatch-Windows-x64.exe) | Run `StreamCatch-Windows-x64.exe` | `%LOCALAPPDATA%\StreamCatch\extension` |
+| [macOS 13+](https://github.com/haoqiu123/StreamCatch/releases/latest/download/StreamCatch-macOS.zip) | Unzip and double-click `Install StreamCatch.command` | `~/Library/Application Support/StreamCatch/extension` |
 
-[Download the Mac package](https://github.com/haoqiu123/StreamCatch/releases/latest/download/StreamCatch-macOS.zip) and extract it. Move the entire `StreamCatch` folder somewhere you will keep, such as Documents.
+Setup downloads and verifies Python, yt-dlp, FFmpeg and Node.js from GitHub and PyPI. It registers a helper for your account and opens a local guide and the installed folder. No administrator access or Homebrew required. Windows needs the built-in curl and tar utilities. The Mac installer detects Intel or Apple silicon. The installers are unsigned and have no Apple notarization. Your system may warn or block execution. Use the [official release](https://github.com/haoqiu123/StreamCatch/releases/latest), check SHA256SUMS.txt and follow your device’s security requirements.
 
-Open `Start Here.html` for the English setup page, or `开始安装.html` for Chinese.
+## Connect Chrome once
 
-```text
-StreamCatch/
-├── Start Here.html
-├── 开始安装.html
-├── 安装Mac助手.command       ← Install Mac helper
-├── 卸载Mac助手.command       ← Uninstall Mac helper
-├── extension/               ← Select this folder in Chrome
-│   └── manifest.json
-├── native/
-├── README.md
-├── README.en.md
-└── docs/
-```
+1. Open `chrome://extensions` in Chrome 120+. Edge and Brave users can try `edge://extensions` or `brave://extensions`.
+2. Enable Developer mode. Click **Load unpacked** and select the **extension** folder shown above. On Mac, press ⇧⌘G in the folder picker to paste the path. Keep the installed folder in place.
+3. Pin StreamCatch from the puzzle menu. Refresh your video page, play a few seconds and open the popup. Check for **Helper connected**.
 
-## 2. Load the extension
+StreamCatch is distributed as an unpacked extension. The browser requires you to load it manually. Setup leaves browser policies unchanged. The [extension-only ZIP](https://github.com/haoqiu123/StreamCatch/releases/latest/download/StreamCatch-extension.zip) contains the folder with manifest.json. Full downloads and track merging require the helper.
 
-1. Open Chrome and enter `chrome://extensions` in the address bar.
-2. Enable **Developer mode** in the top-right corner.
-3. Click **Load unpacked**.
-4. Select **StreamCatch → extension**, the folder containing `manifest.json`.
-5. Open Chrome's extensions menu and pin StreamCatch to the toolbar.
+## Use and troubleshoot
 
-For Edge, use `edge://extensions`; for Brave, use `brave://extensions`. This GitHub version uses Developer mode and is not listed in the Chrome Web Store.
-
-## 3. Install the Mac helper
-
-Install [Homebrew](https://brew.sh/) using its official instructions first.
-
-Double-click **安装Mac助手.command**. The installer currently displays Chinese prompts. Enter `y` and press Return when asked to install missing dependencies. Wait for **安装完成** (installation complete), then press Return to close the window.
-
-The script prepares Python, FFmpeg and Node.js through Homebrew, installs yt-dlp and curl_cffi into a separate Python environment through PyPI, and registers the helper for your user account. Homebrew setup may require system authorization; helper registration itself does not require administrator access.
-
-If double-clicking does not launch the script, review it first. Then type `zsh ` in Terminal, drag the `.command` file into the window, and press Return.
-
-## 4. Download a video
-
-Play the video on its original page for a few seconds, then open StreamCatch. **本地助手已连接** means the helper is connected. Choose a quality and click **下载** (Download).
-
-Completed downloads show **已完成 · MP4**. Files are saved to **Downloads → StreamCatch**. Click the folder button beside a completed entry to reveal it in Finder.
-
-For sites requiring login, use the gear menu to grant access to the current site's session. Keep the browser running; closing the popup will not stop a download.
-
-## Update
-
-1. Finish or cancel active downloads, then download the latest full package.
-2. Replace the contents of your existing StreamCatch folder with the new files.
-3. Open Chrome's extensions page and click the circular **Reload** button on the StreamCatch card.
-4. Run `安装Mac助手.command` again to update the helper, then refresh the original video page.
-
-To update the site extractor:
-
-```sh
-"$HOME/Library/Application Support/StreamCatch/runtime/bin/python" -m pip install -U 'yt-dlp[default]'
-```
+- Use the globe in the popup to choose your language. The preference is local. Chrome’s extension manager uses the browser language.
+- Rename with the pencil and select the maximum quality. You can close the popup. Keep the browser running. The helper saves files in `Downloads/StreamCatch` under your home folder.
+- For an expired link or missing title, refresh, play and rescan. On X, the extension can use the author or media ID when a caption cannot be matched. If a YouTube title is unavailable, the helper tries the media title.
+- Grant session access in settings only when needed. Download only permitted content. DRM is unsupported. If the helper is offline, check setup finished, verify your extension path and reconnect.
+- Finish downloads before upgrading. From 1.5 onward, rerun setup, reload the extension and refresh your video page. When moving from older versions, use **Load unpacked** on the new folder and check for version 1.5.0. Existing downloads are preserved.
 
 ## Uninstall
 
-Remove StreamCatch from Chrome's extensions page. Run `卸载Mac助手.command` to remove the Mac helper. Downloaded videos and Homebrew dependencies are kept.
-
-## Verify downloads
-
-Each release includes `SHA256SUMS.txt`. In the download folder, run `shasum -a 256 -c SHA256SUMS.txt` to check the ZIP files. These checksums verify file consistency; they are not Apple notarization or a Chrome Web Store signature.
-
-## Troubleshooting
-
-**No video detected?** Play the video for a few seconds, then click **重新检测** (Rescan). **没有检测到？** lets the helper try the original page directly.
-
-**Helper disconnected?** Run `安装Mac助手.command` until installation completes, then reopen the popup. Keep the loaded `extension` folder in place.
-
-**HTTP 403 or login required?** Check that the original page plays normally, then rescan. You can optionally grant session access in settings. Site restrictions and DRM may still prevent downloads.
-
-**Connection interrupted?** Rescan and retry. The helper publishes MP4 files only after integrity checks; incomplete files are not reported as complete.
-
-**Which macOS versions work?** Use a macOS version supported by Homebrew. See [Homebrew's requirements](https://docs.brew.sh/Installation) for Intel Macs and older systems.
+Remove the extension in the browser. Run `Uninstall StreamCatch.command` in the Mac package or `%LOCALAPPDATA%\StreamCatch\Uninstall.cmd` on Windows. This removes the per-user registration and new runtime. Saved videos and older, separately installed tools remain.
