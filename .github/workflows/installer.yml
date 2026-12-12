@@ -1,0 +1,48 @@
+name: Installer tests
+on:
+  push:
+    paths:
+      - 'extension/**'
+      - 'installer/**'
+      - 'native/**'
+      - 'scripts/**'
+      - '*.command'
+      - '.github/workflows/installer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      STREAMCATCH_NO_OPEN: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run check
+      - run: node --test tests/node/*.test.mjs
+        shell: bash
+      - run: python scripts/package-release.py
+      - name: Install on Windows
+        if: runner.os == 'Windows'
+        run: .\dist\StreamCatch-Windows-x64.exe
+      - name: Install on macOS
+        if: runner.os == 'macOS'
+        run: |
+          unzip -q dist/StreamCatch-macOS.zip -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/StreamCatch/Install StreamCatch.command"
+      - run: python scripts/smoke-installed.py
